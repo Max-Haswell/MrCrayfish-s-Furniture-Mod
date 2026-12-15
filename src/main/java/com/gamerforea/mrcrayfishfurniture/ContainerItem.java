@@ -3,55 +3,50 @@ package com.gamerforea.mrcrayfishfurniture;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
+import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-
-import java.util.UUID;
 
 public abstract class ContainerItem extends Container
 {
-	private static final String NBT_KEY_UID = "UID";
+	private final InventoryPlayer playerInventory;
 	private final int currentItem;
 	private final ItemStack currentItemStack;
-	private int currentItemSlot = -1;
 
 	public ContainerItem(InventoryPlayer playerInventory)
 	{
+		this.playerInventory = playerInventory;
 		this.currentItem = playerInventory.currentItem;
 		this.currentItemStack = playerInventory.getStackInSlot(this.currentItem);
-		if (this.currentItemStack != null && this.isValidItem(this.currentItemStack))
-		{
-			if (!this.currentItemStack.hasTagCompound())
-				this.currentItemStack.setTagCompound(new NBTTagCompound());
-			NBTTagCompound nbt = this.currentItemStack.getTagCompound();
-			if (!nbt.hasKey(NBT_KEY_UID))
-				nbt.setString(NBT_KEY_UID, UUID.randomUUID().toString());
-		}
-	}
-
-	protected int getCurrentItemSlot()
-	{
-		return this.currentItemSlot;
 	}
 
 	protected abstract boolean isValidItem(ItemStack stack);
 
+	protected boolean isCurrentItemSlot(int containerSlot)
+	{
+		if (containerSlot < 0 || containerSlot >= this.inventorySlots.size())
+			return false;
+
+		Slot slot = (Slot) this.inventorySlots.get(containerSlot);
+		return slot.inventory == this.playerInventory && slot.slotNumber == this.currentItem;
+	}
+
+	protected boolean isCurrentItemHotbarSwap(int buttonType, int button)
+	{
+		return buttonType == 2 && button == this.currentItem;
+	}
+
 	@Override
 	public boolean canInteractWith(EntityPlayer player)
 	{
-		InventoryPlayer inventoryPlayer = player.inventory;
-		int currentItem = inventoryPlayer.currentItem;
-		return this.currentItem == currentItem && this.isSameItem(inventoryPlayer.getStackInSlot(currentItem));
+		if (player == null || player.inventory != this.playerInventory || this.currentItem < 0 || this.currentItem >= 9)
+			return false;
+		return this.currentItemStack != null && this.playerInventory.currentItem == this.currentItem && this.playerInventory.getStackInSlot(this.currentItem) == this.currentItemStack && this.isValidItem(this.currentItemStack);
 	}
 
 	@Override
 	public ItemStack slotClick(int slot, int button, int buttonType, EntityPlayer player)
 	{
-		if (slot == this.currentItemSlot)
-			return null;
-		if (buttonType == 2 && button == this.currentItemSlot)
-			return null;
-		if (!this.canInteractWith(player))
+		if (!this.canInteractWith(player) || this.isCurrentItemSlot(slot) || this.isCurrentItemHotbarSwap(buttonType, button))
 			return null;
 		return super.slotClick(slot, button, buttonType, player);
 	}
@@ -59,27 +54,6 @@ public abstract class ContainerItem extends Container
 	@Override
 	public ItemStack transferStackInSlot(EntityPlayer player, int slot)
 	{
-		return slot == this.currentItemSlot || !this.canInteractWith(player) ? null : super.transferStackInSlot(player, slot);
-	}
-
-	public boolean isSameItem(ItemStack stack)
-	{
-		return isSameItemInventory(stack, this.currentItemStack);
-	}
-
-	private static boolean isSameItemInventory(ItemStack base, ItemStack comparison)
-	{
-		if (base == null || comparison == null)
-			return false;
-
-		if (base.getItem() != comparison.getItem())
-			return false;
-
-		if (!base.hasTagCompound() || !comparison.hasTagCompound())
-			return false;
-
-		String baseUID = base.getTagCompound().getString(NBT_KEY_UID);
-		String comparisonUID = comparison.getTagCompound().getString(NBT_KEY_UID);
-		return baseUID != null && baseUID.equals(comparisonUID);
+		return !this.canInteractWith(player) || this.isCurrentItemSlot(slot) ? null : super.transferStackInSlot(player, slot);
 	}
 }

@@ -134,7 +134,7 @@ public class InventoryPackage extends InventoryBasic
 				this.uniqueID = UUID.randomUUID().toString();
 		}
 
-		NBTTagList itemList = (NBTTagList) NBTHelper.getCompoundTag(this.packag3, "Package").getTag("Items");
+		NBTTagList itemList = NBTHelper.getCompoundTag(this.packag3, "Package").getTagList("Items", 10);
 
 		for (int i = 0; i < itemList.tagCount(); ++i)
 		{

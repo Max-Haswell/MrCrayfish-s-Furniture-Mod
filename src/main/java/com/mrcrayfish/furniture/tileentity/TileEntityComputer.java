@@ -19,14 +19,16 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	}
 
 	@Override
-	public ItemStack getStackInSlot(int par1)
+	public ItemStack getStackInSlot(int slot)
 	{
-		return this.paySlot;
+		return slot == 0 ? this.paySlot : null;
 	}
 
 	@Override
 	public ItemStack decrStackSize(int slot, int amount)
 	{
+		if (slot != 0 || amount <= 0 || this.paySlot == null)
+			return null;
 		if (this.paySlot != null)
 		{
 			if (this.paySlot.stackSize <= amount)
@@ -48,6 +50,8 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	@Override
 	public ItemStack getStackInSlotOnClosing(int slot)
 	{
+		if (slot != 0 || this.paySlot == null)
+			return null;
 		if (this.paySlot != null)
 		{
 			ItemStack stack = this.paySlot;
@@ -60,6 +64,8 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	@Override
 	public void setInventorySlotContents(int slot, ItemStack stack)
 	{
+		if (slot != 0)
+			return;
 		// TODO gamerforEA code start
 		if (stack != null && stack.stackSize <= 0)
 			stack = null;
@@ -78,6 +84,8 @@ public class TileEntityComputer extends TileEntity implements IInventory
 
 	public void takeEmeraldFromSlot(int price)
 	{
+		if (price <= 0 || this.paySlot == null || this.paySlot.stackSize < price)
+			return;
 		if (this.paySlot != null)
 		{
 			this.paySlot.stackSize -= price;
@@ -94,6 +102,7 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	public void clearInventory()
 	{
 		this.paySlot = null;
+		this.markDirty();
 	}
 
 	@Override
@@ -139,7 +148,7 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	@Override
 	public boolean isUseableByPlayer(EntityPlayer player)
 	{
-		return this.worldObj.getTileEntity(this.xCoord, this.yCoord, this.zCoord) == this && player.getDistanceSq((double) this.xCoord + 0.5D, (double) this.yCoord + 0.5D, (double) this.zCoord + 0.5D) <= 64.0D;
+		return player != null && this.worldObj != null && this.worldObj.getTileEntity(this.xCoord, this.yCoord, this.zCoord) == this && player.getDistanceSq((double) this.xCoord + 0.5D, (double) this.yCoord + 0.5D, (double) this.zCoord + 0.5D) <= 64.0D;
 	}
 
 	@Override

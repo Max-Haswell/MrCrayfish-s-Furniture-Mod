@@ -17,10 +17,10 @@ public final class EventConfig
 			debug = cfg.getBoolean("debug", c, debug, "Вывод отладочной информации в лог");
 			cfg.save();
 		}
-		catch (Throwable throwable)
+		catch (Exception exception)
 		{
 			System.err.println("Failed load config. Use default values.");
-			throwable.printStackTrace();
+			exception.printStackTrace();
 		}
 	}
 }

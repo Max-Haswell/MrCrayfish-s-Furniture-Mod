@@ -116,7 +116,7 @@ public class InventoryPresent extends InventoryBasic
 				this.uniqueID = UUID.randomUUID().toString();
 		}
 
-		NBTTagList itemList = (NBTTagList) NBTHelper.getCompoundTag(this.present, "Present").getTag("Items");
+		NBTTagList itemList = NBTHelper.getCompoundTag(this.present, "Present").getTagList("Items", 10);
 
 		for (int i = 0; i < itemList.tagCount(); ++i)
 		{

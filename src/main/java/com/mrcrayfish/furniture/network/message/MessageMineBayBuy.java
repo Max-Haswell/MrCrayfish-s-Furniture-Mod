@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.network.message;
 
+import com.gamerforea.mrcrayfishfurniture.ModUtils;
 import com.mrcrayfish.furniture.FurnitureAchievements;
 import com.mrcrayfish.furniture.api.RecipeData;
 import com.mrcrayfish.furniture.api.Recipes;
@@ -13,7 +14,6 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
 public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineBayBuy, IMessage>
@@ -58,74 +58,56 @@ public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineB
 	}
 
 	@Override
-	public IMessage onMessage(MessageMineBayBuy message, MessageContext ctx)
+	public IMessage onMessage(final MessageMineBayBuy message, final MessageContext ctx)
+	{
+		ModUtils.runOnServerThread(ctx, new Runnable()
+		{
+			@Override
+			public void run()
+			{
+				MessageMineBayBuy.this.handleMessage(message, ctx);
+			}
+		});
+		return null;
+	}
+
+	private IMessage handleMessage(MessageMineBayBuy message, MessageContext ctx)
 	{
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
-		World world = player.worldObj;
-		int x = message.x;
-		int y = message.y;
-		int z = message.z;
+		if (player == null || !(player.openContainer instanceof ContainerComputer))
+			return null;
 
-		/* TODO gamerforEA code replace, old code:
-		TileEntity tile = world.getTileEntity(x, y, z);
-		if (tile instanceof TileEntityComputer)
-		{
-			TileEntityComputer tileComputer = (TileEntityComputer) tile;
-			ItemStack buySlot = tileComputer.getStackInSlot(0);
-			RecipeData[] data = Recipes.getMineBayItems();
-			int price = data[message.itemNum].getPrice();
-			if (buySlot == null)
-				return null;
-
-			if (message.shouldClear)
-				tileComputer.clearInventory();
-			else
-				tileComputer.takeEmeraldFromSlot(price);
-
-			EntityItem entityItem = new EntityItem(player.worldObj, player.posX, player.posY + 1.0D, player.posZ, data[message.itemNum].getInput().copy());
-			player.worldObj.spawnEntityInWorld(entityItem);
-			player.triggerAchievement(FurnitureAchievements.buyItem);
-		} */
 		Container openContainer = player.openContainer;
-		if (openContainer instanceof ContainerComputer)
+		ContainerComputer computerContainer = (ContainerComputer) openContainer;
+		if (!(computerContainer.computerInventory instanceof TileEntityComputer))
+			return null;
+
+		TileEntityComputer computer = (TileEntityComputer) computerContainer.computerInventory;
+		if (computer.xCoord != this.x || computer.yCoord != this.y || computer.zCoord != this.z || player.worldObj.getTileEntity(this.x, this.y, this.z) != computer || !computer.isUseableByPlayer(player))
+			return null;
+
+		RecipeData[] recipes = Recipes.getMineBayItems();
+		if (recipes == null || this.itemNum < 0 || this.itemNum >= recipes.length)
+			return null;
+
+		RecipeData recipe = recipes[this.itemNum];
+		if (recipe == null || recipe.getPrice() <= 0)
+			return null;
+
+		ItemStack payment = computer.getStackInSlot(0);
+		ItemStack currency = recipe.getCurrency();
+		ItemStack product = recipe.getInput();
+		if (payment == null || currency == null || product == null || payment.stackSize < recipe.getPrice() || currency.stackSize <= 0 || product.stackSize <= 0 || !payment.isItemEqual(currency))
+			return null;
+
+		World world = player.worldObj;
+		ItemStack productDrop = product.copy();
+		EntityItem entity = new EntityItem(world, player.posX, player.posY + 1.0D, player.posZ, productDrop);
+		if (world.spawnEntityInWorld(entity))
 		{
-			ContainerComputer containerComputer = (ContainerComputer) openContainer;
-			TileEntityComputer tileComputer = null;
-			if (containerComputer.computerInventory instanceof TileEntityComputer)
-			{
-				tileComputer = (TileEntityComputer) containerComputer.computerInventory;
-				if (x != tileComputer.xCoord || y != tileComputer.yCoord || z != tileComputer.zCoord)
-					tileComputer = null;
-			}
-			else if (world.blockExists(x, y, z))
-			{
-				TileEntity tile = world.getTileEntity(x, y, z);
-				if (tile instanceof TileEntityComputer)
-					tileComputer = (TileEntityComputer) tile;
-			}
-
-			if (tileComputer != null)
-			{
-				ItemStack buySlot = tileComputer.getStackInSlot(0);
-				if (buySlot == null || buySlot.stackSize <= 0)
-					return null;
-
-				RecipeData recipeData = Recipes.getMineBayItems()[message.itemNum];
-				int price = recipeData.getPrice();
-				if (buySlot.stackSize < price)
-					return null;
-
-				ItemStack currency = recipeData.getCurrency();
-				if (currency == null || currency.stackSize <= 0 || !buySlot.isItemEqual(currency))
-					return null;
-
-				tileComputer.takeEmeraldFromSlot(price);
-				EntityItem entityItem = new EntityItem(player.worldObj, player.posX, player.posY + 1.0D, player.posZ, recipeData.getInput().copy());
-				player.worldObj.spawnEntityInWorld(entityItem);
-				player.triggerAchievement(FurnitureAchievements.buyItem);
-			}
+			computer.takeEmeraldFromSlot(recipe.getPrice());
+			player.triggerAchievement(FurnitureAchievements.buyItem);
 		}
-		// TODO gamerforEA code end
 
 		return null;
 	}

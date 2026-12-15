@@ -48,6 +48,9 @@ public class ContainerComputer extends Container
 	@Override
 	public ItemStack transferStackInSlot(EntityPlayer player, int slotNumber)
 	{
+		if (slotNumber < 0 || slotNumber >= this.inventorySlots.size() || !this.canInteractWith(player))
+			return null;
+
 		ItemStack prevStack = null;
 		Slot slot = (Slot) this.inventorySlots.get(slotNumber);
 		if (slot != null && slot.getHasStack())

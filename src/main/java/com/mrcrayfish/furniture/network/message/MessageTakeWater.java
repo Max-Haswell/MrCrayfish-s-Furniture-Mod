@@ -42,7 +42,20 @@ public class MessageTakeWater implements IMessage, IMessageHandler<MessageTakeWa
 	}
 
 	@Override
-	public IMessage onMessage(MessageTakeWater message, MessageContext ctx)
+	public IMessage onMessage(final MessageTakeWater message, final MessageContext ctx)
+	{
+		ModUtils.runOnServerThread(ctx, new Runnable()
+		{
+			@Override
+			public void run()
+			{
+				MessageTakeWater.this.handleMessage(ctx, message);
+			}
+		});
+		return null;
+	}
+
+	private IMessage handleMessage(MessageContext ctx, MessageTakeWater message)
 	{
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
 

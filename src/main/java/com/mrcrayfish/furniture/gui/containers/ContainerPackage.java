@@ -68,11 +68,14 @@ public class ContainerPackage extends ContainerItem
 	public ItemStack transferStackInSlot(EntityPlayer player, int slot)
 	{
 		// TODO gamerforEA code start
-		if (slot == this.getCurrentItemSlot())
+		if (this.isCurrentItemSlot(slot) || !this.canInteractWith(player))
 			return null;
 		if (!this.canInteractWith(player))
 			return null;
 		// TODO gamerforEA code end
+
+		if (slot < 0 || slot >= this.inventorySlots.size())
+			return null;
 
 		ItemStack var3 = null;
 		Slot var4 = (Slot) this.inventorySlots.get(slot);

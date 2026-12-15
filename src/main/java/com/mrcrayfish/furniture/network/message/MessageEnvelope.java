@@ -42,9 +42,27 @@ public class MessageEnvelope implements IMessage, IMessageHandler<MessageEnvelop
 	}
 
 	@Override
-	public IMessage onMessage(MessageEnvelope message, MessageContext ctx)
+	public IMessage onMessage(final MessageEnvelope message, final MessageContext ctx)
 	{
+		ModUtils.runOnServerThread(ctx, new Runnable()
+		{
+			@Override
+			public void run()
+			{
+				MessageEnvelope.this.handleMessage(message, ctx);
+			}
+		});
+		return null;
+	}
+
+	private IMessage handleMessage(MessageEnvelope message, MessageContext ctx)
+	{
+		if (message == null || message.envelope == null || message.envelope.getItem() != MrCrayfishFurnitureMod.itemEnvelope)
+			return null;
+
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+		if (player == null)
+			return null;
 		String playerName = player.getCommandSenderName();
 
 		ItemStack signedMailInPacket = new ItemStack(MrCrayfishFurnitureMod.itemEnvelopeSigned);

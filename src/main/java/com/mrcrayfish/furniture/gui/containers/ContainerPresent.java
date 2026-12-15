@@ -71,14 +71,8 @@ public class ContainerPresent extends ContainerItem
 	@Override
 	public ItemStack slotClick(int slot, int button, int buttonType, EntityPlayer player)
 	{
-		// TODO gamerforEA code start
-		if (slot == this.getCurrentItemSlot())
+		if (!this.canInteractWith(player) || this.isCurrentItemSlot(slot) || this.isCurrentItemHotbarSwap(buttonType, button))
 			return null;
-		if (buttonType == 2 && button == this.getCurrentItemSlot())
-			return null;
-		if (!this.canInteractWith(player))
-			return null;
-		// TODO gamerforEA code end
 
 		this.present.closeInventory();
 		return super.slotClick(slot, button, buttonType, player);
@@ -87,12 +81,11 @@ public class ContainerPresent extends ContainerItem
 	@Override
 	public ItemStack transferStackInSlot(EntityPlayer player, int slot)
 	{
-		// TODO gamerforEA code start
-		if (slot == this.getCurrentItemSlot())
+		if (this.isCurrentItemSlot(slot) || !this.canInteractWith(player))
 			return null;
-		if (!this.canInteractWith(player))
+
+		if (slot < 0 || slot >= this.inventorySlots.size())
 			return null;
-		// TODO gamerforEA code end
 
 		ItemStack var3 = null;
 		Slot var4 = (Slot) this.inventorySlots.get(slot);

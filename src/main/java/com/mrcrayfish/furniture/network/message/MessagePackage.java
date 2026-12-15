@@ -42,9 +42,27 @@ public class MessagePackage implements IMessage, IMessageHandler<MessagePackage,
 	}
 
 	@Override
-	public IMessage onMessage(MessagePackage message, MessageContext ctx)
+	public IMessage onMessage(final MessagePackage message, final MessageContext ctx)
 	{
+		ModUtils.runOnServerThread(ctx, new Runnable()
+		{
+			@Override
+			public void run()
+			{
+				MessagePackage.this.handleMessage(message, ctx);
+			}
+		});
+		return null;
+	}
+
+	private IMessage handleMessage(MessagePackage message, MessageContext ctx)
+	{
+		if (message == null || message.package_ == null || message.package_.getItem() != MrCrayfishFurnitureMod.itemPackage)
+			return null;
+
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+		if (player == null)
+			return null;
 		String playerName = player.getCommandSenderName();
 
 		ItemStack signedMailInPacket = new ItemStack(MrCrayfishFurnitureMod.itemPackageSigned);

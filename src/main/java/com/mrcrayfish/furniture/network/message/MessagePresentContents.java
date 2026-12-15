@@ -44,9 +44,27 @@ public class MessagePresentContents implements IMessage, IMessageHandler<Message
 	}
 
 	@Override
-	public IMessage onMessage(MessagePresentContents message, MessageContext ctx)
+	public IMessage onMessage(final MessagePresentContents message, final MessageContext ctx)
 	{
+		ModUtils.runOnServerThread(ctx, new Runnable()
+		{
+			@Override
+			public void run()
+			{
+				MessagePresentContents.this.handleMessage(message, ctx);
+			}
+		});
+		return null;
+	}
+
+	private IMessage handleMessage(MessagePresentContents message, MessageContext ctx)
+	{
+		if (message == null || message.envelope == null)
+			return null;
+
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+		if (player == null)
+			return null;
 
 		/* TODO gamerforEA code replace, old code:
 		ItemStack presentStack = message.envelope;
@@ -69,7 +87,9 @@ public class MessagePresentContents implements IMessage, IMessageHandler<Message
 		} */
 		String playerName = player.getCommandSenderName();
 		ItemStack presentStack = message.envelope;
-		Item presentItem = presentStack.getItem() == MrCrayfishFurnitureMod.itemPresentRed ? MrCrayfishFurnitureMod.itemPresentRed : MrCrayfishFurnitureMod.itemPresentGreen;
+		if (presentStack.getItem() != MrCrayfishFurnitureMod.itemPresentRed && presentStack.getItem() != MrCrayfishFurnitureMod.itemPresentGreen)
+			return null;
+		Item presentItem = presentStack.getItem();
 
 		boolean success = false;
 
