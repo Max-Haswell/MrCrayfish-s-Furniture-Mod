@@ -1,6 +1,7 @@
 package com.mrcrayfish.furniture.network.message;
 
 import com.gamerforea.mrcrayfishfurniture.EventConfig;
+import com.gamerforea.mrcrayfishfurniture.ModUtils;
 import com.mrcrayfish.furniture.MrCrayfishFurnitureMod;
 import com.mrcrayfish.furniture.gui.containers.ContainerPackage;
 import com.mrcrayfish.furniture.gui.inventory.InventoryPackage;
