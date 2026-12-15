@@ -14,6 +14,14 @@ public class TileEntityPlate extends TileEntity {
 
    public void setFood(ItemStack food) {
       this.food = food;
+      this.markChanged();
+   }
+
+   private void markChanged() {
+      this.markDirty();
+      if(super.worldObj != null && !super.worldObj.isRemote) {
+         super.worldObj.markBlockForUpdate(super.xCoord, super.yCoord, super.zCoord);
+      }
    }
 
    public ItemStack getFood() {
@@ -22,6 +30,7 @@ public class TileEntityPlate extends TileEntity {
 
    public void setRotation(int rotation) {
       this.rotation = rotation;
+      this.markChanged();
    }
 
    public int getRotation() {
@@ -30,13 +39,14 @@ public class TileEntityPlate extends TileEntity {
 
    public void readFromNBT(NBTTagCompound par1NBTTagCompound) {
       super.readFromNBT(par1NBTTagCompound);
+      this.food = null;
       if(par1NBTTagCompound.hasKey("Items")) {
          NBTTagList tagList = par1NBTTagCompound.getTagList("Items", 10);
 
          for(int i = 0; i < tagList.tagCount(); ++i) {
             NBTTagCompound nbttagcompound1 = tagList.getCompoundTagAt(i);
             ItemStack stack = ItemStack.loadItemStackFromNBT(nbttagcompound1);
-            this.setFood(stack);
+            this.food = stack;
          }
       }
 

@@ -28,6 +28,7 @@ public class TileEntityBlender extends TileEntity {
       for(int i = 0; i < this.ingredients.length; ++i) {
          if(this.ingredients[i] == null) {
             this.ingredients[i] = ingredient.copy();
+            this.markChanged();
             break;
          }
       }
@@ -43,6 +44,7 @@ public class TileEntityBlender extends TileEntity {
             }
 
             this.ingredients[i] = null;
+            this.markChanged();
             break;
          }
       }
@@ -79,6 +81,13 @@ public class TileEntityBlender extends TileEntity {
 
    public void startBlending() {
       this.blending = true;
+      this.markChanged();
+   }
+
+   private void markChanged() {
+      if(super.worldObj != null && !super.worldObj.isRemote) {
+         this.markDirty();
+      }
    }
 
    public boolean isBlending() {
@@ -90,6 +99,7 @@ public class TileEntityBlender extends TileEntity {
    }
 
    public ItemStack getDrink() {
+      this.markChanged();
       ItemStack cup = new ItemStack(MrCrayfishFurnitureMod.itemDrink);
       NBTTagCompound nbt = new NBTTagCompound();
       nbt.setIntArray("Colour", new int[]{this.currentRed, this.currentGreen, this.currentBlue});

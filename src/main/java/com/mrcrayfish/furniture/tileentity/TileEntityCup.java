@@ -15,13 +15,25 @@ public class TileEntityCup extends TileEntity {
    public int blue;
 
    public void setItem(ItemStack item) {
-      this.item = item.copy();
+      this.item = item == null ? null : item.copy();
+      this.markChanged();
+   }
+
+   private void markChanged() {
+      this.markDirty();
+      if(super.worldObj != null && !super.worldObj.isRemote) {
+         super.worldObj.markBlockForUpdate(super.xCoord, super.yCoord, super.zCoord);
+      }
    }
 
    public void setColour(int[] rgb) {
+      if(rgb == null || rgb.length < 3) {
+         return;
+      }
       this.red = rgb[0];
       this.green = rgb[1];
       this.blue = rgb[2];
+      this.markChanged();
    }
 
    public ItemStack getDrink() {
@@ -30,6 +42,7 @@ public class TileEntityCup extends TileEntity {
 
    public void readFromNBT(NBTTagCompound tagCompound) {
       super.readFromNBT(tagCompound);
+      this.item = null;
       if(tagCompound.hasKey("Item")) {
          NBTTagList tagList = tagCompound.getTagList("Item", 10);
          if(tagList.tagCount() > 0) {

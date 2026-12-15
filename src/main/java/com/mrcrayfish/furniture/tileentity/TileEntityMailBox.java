@@ -24,11 +24,25 @@ public class TileEntityMailBox extends TileEntity implements IInventory {
    public void setOwner(EntityPlayer player) {
       this.ownerUUID = player.getUniqueID();
       this.ownerName = player.getCommandSenderName();
+      this.markChanged();
+   }
+
+   public void setLocked(boolean locked) {
+      this.locked = locked;
+      this.markChanged();
+   }
+
+   private void markChanged() {
+      this.markDirty();
+      if(super.worldObj != null && !super.worldObj.isRemote) {
+         super.worldObj.markBlockForUpdate(super.xCoord, super.yCoord, super.zCoord);
+      }
    }
 
    public void tryAndUpdateName(EntityPlayer player) {
       if(player != null && this.ownerUUID != null && this.ownerUUID.equals(player.getUniqueID()) && !this.ownerName.equalsIgnoreCase(player.getCommandSenderName())) {
          this.ownerName = player.getCommandSenderName();
+         this.markChanged();
       }
 
    }

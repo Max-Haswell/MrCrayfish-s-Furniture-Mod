@@ -85,16 +85,10 @@ public class TileEntityDishwasher extends TileEntity implements ISidedInventory 
 
          --this.timeRemaining;
          if(this.timeRemaining <= 0) {
-            if(this.inventory[4] != null) {
-               if(this.inventory[4].getItem() == MrCrayfishFurnitureMod.itemSoapyWater) {
-                  this.superMode = false;
-                  this.inventory[4] = new ItemStack(MrCrayfishFurnitureMod.itemSoapyWater.getContainerItem());
-                  this.timeRemaining = 5000;
-               } else if(this.inventory[4].getItem() == MrCrayfishFurnitureMod.itemSuperSoapyWater) {
-                  this.superMode = true;
-                  this.inventory[4] = new ItemStack(MrCrayfishFurnitureMod.itemSuperSoapyWater.getContainerItem());
-                  this.timeRemaining = 5000;
-               }
+            if(this.inventory[6] != null && (this.inventory[6].getItem() == MrCrayfishFurnitureMod.itemSoapyWater || this.inventory[6].getItem() == MrCrayfishFurnitureMod.itemSuperSoapyWater)) {
+               this.superMode = this.inventory[6].getItem() == MrCrayfishFurnitureMod.itemSuperSoapyWater;
+               this.inventory[6] = new ItemStack(this.inventory[6].getItem().getContainerItem());
+               this.timeRemaining = 5000;
             } else {
                this.timeRemaining = 0;
                this.progress = 0;
@@ -151,7 +145,14 @@ public class TileEntityDishwasher extends TileEntity implements ISidedInventory 
    }
 
    public ItemStack getStackInSlotOnClosing(int slot) {
-      return this.inventory[slot];
+      if(slot < 0 || slot >= this.inventory.length || this.inventory[slot] == null) {
+         return null;
+      }
+
+      ItemStack stack = this.inventory[slot];
+      this.inventory[slot] = null;
+      this.markDirty();
+      return stack;
    }
 
    public void setInventorySlotContents(int slot, ItemStack par2ItemStack) {
@@ -241,7 +242,7 @@ public class TileEntityDishwasher extends TileEntity implements ISidedInventory 
    }
 
    public int[] getAccessibleSlotsFromSide(int p_94128_1_) {
-      return null;
+      return new int[0];
    }
 
    public boolean canInsertItem(int p_102007_1_, ItemStack p_102007_2_, int p_102007_3_) {

@@ -1,6 +1,7 @@
 package com.mrcrayfish.furniture;
 
 import com.gamerforea.mrcrayfishfurniture.EventConfig;
+import com.gamerforea.mrcrayfishfurniture.ModUtils;
 import com.google.common.collect.UnmodifiableIterator;
 import com.mrcrayfish.furniture.api.IRecipeRegistry;
 import com.mrcrayfish.furniture.api.RecipeRegistry;
@@ -638,9 +639,21 @@ public class MrCrayfishFurnitureMod
 
 	public void register(String method, String modid)
 	{
-		String[] data = method.split("\\.");
-		String methodName = data[data.length - 1];
-		String className = method.substring(0, method.length() - methodName.length() - 1);
+		if (method == null || modid == null)
+		{
+			ModUtils.LOGGER.warn("Ignoring invalid RecipeAPI registration message");
+			return;
+		}
+
+		int separator = method.lastIndexOf('.');
+		if (separator <= 0 || separator == method.length() - 1 || !Loader.instance().getIndexedModList().containsKey(modid))
+		{
+			ModUtils.LOGGER.warn("Ignoring invalid RecipeAPI registration from mod {}: {}", modid, method);
+			return;
+		}
+
+		String methodName = method.substring(separator + 1);
+		String className = method.substring(0, separator);
 		String modName = Loader.instance().getIndexedModList().get(modid).getName();
 
 		try

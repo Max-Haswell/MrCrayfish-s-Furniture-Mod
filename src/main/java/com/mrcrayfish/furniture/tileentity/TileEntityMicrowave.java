@@ -88,6 +88,7 @@ public class TileEntityMicrowave extends TileEntity implements ISidedInventory {
 
    public void readFromNBT(NBTTagCompound par1NBTTagCompound) {
       super.readFromNBT(par1NBTTagCompound);
+      this.item = null;
       if(par1NBTTagCompound.hasKey("Item")) {
          NBTTagList tagList = par1NBTTagCompound.getTagList("Item", 10);
          if(tagList.tagCount() > 0) {
@@ -152,7 +153,14 @@ public class TileEntityMicrowave extends TileEntity implements ISidedInventory {
    }
 
    public ItemStack getStackInSlotOnClosing(int slot) {
-      return this.item;
+      if(slot != 0 || this.item == null) {
+         return null;
+      }
+
+      ItemStack stack = this.item;
+      this.item = null;
+      this.markDirty();
+      return stack;
    }
 
    public void setInventorySlotContents(int par1, ItemStack par2ItemStack) {
@@ -190,7 +198,7 @@ public class TileEntityMicrowave extends TileEntity implements ISidedInventory {
    }
 
    public int[] getAccessibleSlotsFromSide(int p_94128_1_) {
-      return null;
+      return new int[0];
    }
 
    public boolean canInsertItem(int p_102007_1_, ItemStack p_102007_2_, int p_102007_3_) {
