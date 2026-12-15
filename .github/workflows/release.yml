@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Java 8
         uses: actions/setup-java@v4
@@ -22,18 +24,38 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Build client and server distributions
-        run: ./gradlew build
-
-      - name: Publish test prerelease
+      - name: Calculate release version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="cfm-3.4.8-mc1.7.10-build-${GITHUB_RUN_NUMBER}"
+          git fetch --tags --force
+          LATEST_TAG="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          if [[ "$LATEST_TAG" =~ ^cfm-v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            MAJOR="${BASH_REMATCH[1]}"
+            MINOR="${BASH_REMATCH[2]}"
+            PATCH="${BASH_REMATCH[3]}"
+            CHANGE_COUNT="$(git rev-list --count "${LATEST_TAG}..${GITHUB_SHA}")"
+            if (( CHANGE_COUNT < 1 )); then CHANGE_COUNT=1; fi
+            MOD_VERSION="${MAJOR}.${MINOR}.$((PATCH + CHANGE_COUNT))"
+          else
+            MOD_VERSION="3.4.8"
+          fi
+          echo "Release version: ${MOD_VERSION}"
+          echo "MOD_VERSION=${MOD_VERSION}" >> "$GITHUB_ENV"
+          sed -i -E "s/version = \"[0-9]+\\.[0-9]+\\.[0-9]+\"/version = \"${MOD_VERSION}\"/" src/main/java/com/mrcrayfish/furniture/MrCrayfishFurnitureMod.java
+
+      - name: Build client and server distributions
+        run: ./gradlew build -PmodVersion="$MOD_VERSION"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cfm-v${MOD_VERSION}"
           gh release create "$TAG" \
-            build/libs/cfm-3.4.8-mc1.7.10-client.jar \
-            build/libs/cfm-3.4.8-mc1.7.10-server.jar \
+            "build/libs/MrCrayfish.Furniture.Mod-v${MOD_VERSION}-client.jar" \
+            "build/libs/MrCrayfish.Furniture.Mod-v${MOD_VERSION}-server.jar" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "MrCrayfish Furniture Mod 1.7.10 build ${GITHUB_RUN_NUMBER}" \
+            --title "MrCrayfish Furniture Mod - v${MOD_VERSION}" \
             --notes "Automated release from commit ${GITHUB_SHA}. Client jar does not require EventHelper; server jar requires EventHelper 1.13.8 or newer installed separately." \
             --latest

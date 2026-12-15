@@ -43,9 +43,10 @@ apply plugin: 'forge'
 
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
-version = "3.4.8-mc1.7.10"
-group= "cfm"
-archivesBaseName = "cfm"
+ext.modVersion = project.hasProperty('modVersion') ? project.property('modVersion').toString() : '3.4.8'
+version = "v${modVersion}"
+group = "cfm"
+archivesBaseName = "MrCrayfish.Furniture.Mod"
 
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
@@ -56,12 +57,12 @@ minecraft {
 }
 
 dependencies {
-	compile name: archivesBaseName + '-' + version + '-dev'
+	compile name: 'cfm-3.4.8-mc1.7.10-dev'
 }
 
 jar {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-	from zipTree('lib/' + archivesBaseName + '-' + version + '.jar')
+	from zipTree('lib/cfm-3.4.8-mc1.7.10.jar')
 }
 
 // Client distribution: the mod plus the upstream Furniture Mod classes, without EventHelper.
@@ -69,18 +70,20 @@ task clientJar(type: Jar) {
 	classifier = 'client'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from sourceSets.main.output
-	from zipTree('lib/' + archivesBaseName + '-' + version + '.jar')
+	from zipTree('lib/cfm-3.4.8-mc1.7.10.jar')
 }
 
-// Server distribution: includes EventHelper so server operators can install one jar.
+// Server distribution: requires EventHelper 1.13.8+ as an external server mod.
 task serverJar(type: Jar) {
 	classifier = 'server'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from sourceSets.main.output
-	from(zipTree('lib/' + archivesBaseName + '-' + version + '.jar')) {
+	from(zipTree('lib/cfm-3.4.8-mc1.7.10.jar')) {
 		exclude 'mcmod.info'
 	}
-	from 'src/server/resources'
+	from('src/server/resources') {
+		expand modVersion: project.ext.modVersion
+	}
 }
 
 build.dependsOn clientJar, serverJar
