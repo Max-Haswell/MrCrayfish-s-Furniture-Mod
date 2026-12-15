@@ -1,4 +1,4 @@
-name: Test release
+name: Build and publish release
 
 on:
   push:
@@ -29,11 +29,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="test-1.7.10-${GITHUB_RUN_NUMBER}"
+          TAG="cfm-3.4.8-mc1.7.10-build-${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" \
             build/libs/cfm-3.4.8-mc1.7.10-client.jar \
             build/libs/cfm-3.4.8-mc1.7.10-server.jar \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Test build $TAG" \
-            --notes "Automated test prerelease from commit ${GITHUB_SHA}. Client jar does not require EventHelper; server jar requires EventHelper 1.13.8 or newer installed separately." \
-            --prerelease
+            --title "MrCrayfish Furniture Mod 1.7.10 build ${GITHUB_RUN_NUMBER}" \
+            --notes "Automated release from commit ${GITHUB_SHA}. Client jar does not require EventHelper; server jar requires EventHelper 1.13.8 or newer installed separately." \
+            --latest
