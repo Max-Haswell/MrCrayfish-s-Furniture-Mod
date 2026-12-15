@@ -71,7 +71,25 @@ jobs:
             echo "| # | Описание изменения | Коммит |"
             echo "|---:|---|---|"
             if [[ "$LATEST_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-              git log --reverse --format='%H%x09%s' "${LATEST_TAG}..${GITHUB_SHA}" | awk -F '\t' '{ hash=$1; subject=$2; short=substr(hash,1,7); printf "| %d | %s | [%s](https://github.com/%s/commit/%s) |\n", ++n, subject, short, ENVIRON["GITHUB_REPOSITORY"], hash }'
+              CHANGE_NUMBER=0
+              while IFS=$'\t' read -r hash subject; do
+                [[ -z "$hash" ]] && continue
+                body="$(git show -s --format=%b "$hash")"
+                HAS_BULLETS=0
+                if [[ -n "$body" ]]; then
+                  while IFS= read -r description; do
+                    [[ "$description" == '- '* ]] || continue
+                    description="${description#- }"
+                    description="${description//|/\\|}"
+                    echo "| $((++CHANGE_NUMBER)) | ${description} | [${hash:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${hash}) |"
+                    HAS_BULLETS=1
+                  done <<< "$body"
+                fi
+                if (( HAS_BULLETS == 0 )); then
+                  subject="${subject//|/\\|}"
+                  echo "| $((++CHANGE_NUMBER)) | ${subject} | [${hash:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${hash}) |"
+                fi
+              done < <(git log --reverse --format='%H%x09%s' "${LATEST_TAG}..${GITHUB_SHA}")
             else
               echo "| 1 | Начальный выпуск | [${GITHUB_SHA:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}) |"
             fi
