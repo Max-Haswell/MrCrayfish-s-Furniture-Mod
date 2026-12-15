@@ -3,7 +3,10 @@ buildscript {
 		mavenCentral()
 		maven {
 			name = "forge"
-			url = "http://files.minecraftforge.net/maven"
+			url = "https://maven.minecraftforge.net"
+		}
+		maven {
+			url = "https://jitpack.io"
 		}
 		maven {
 			name = "sonatype"
@@ -11,7 +14,7 @@ buildscript {
 		}
 	}
 	dependencies {
-		classpath 'net.minecraftforge.gradle:ForgeGradle:1.2-SNAPSHOT'
+		classpath 'com.github.GTNewHorizons:ForgeGradle:1.2.11'
 	}
 }
 
