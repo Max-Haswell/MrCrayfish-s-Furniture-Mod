@@ -1,6 +1,5 @@
 package com.mrcrayfish.furniture.network.message;
 
-import com.gamerforea.mrcrayfishfurniture.ModUtils;
 import com.mrcrayfish.furniture.FurnitureAchievements;
 import com.mrcrayfish.furniture.api.RecipeData;
 import com.mrcrayfish.furniture.api.Recipes;
@@ -58,20 +57,7 @@ public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineB
 	}
 
 	@Override
-	public IMessage onMessage(final MessageMineBayBuy message, final MessageContext ctx)
-	{
-		ModUtils.runOnServerThread(ctx, new Runnable()
-		{
-			@Override
-			public void run()
-			{
-				MessageMineBayBuy.this.handleMessage(message, ctx);
-			}
-		});
-		return null;
-	}
-
-	private IMessage handleMessage(MessageMineBayBuy message, MessageContext ctx)
+	public IMessage onMessage(MessageMineBayBuy message, MessageContext ctx)
 	{
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
 		if (player == null || !(player.openContainer instanceof ContainerComputer))

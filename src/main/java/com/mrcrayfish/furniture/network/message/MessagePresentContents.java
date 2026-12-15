@@ -1,7 +1,6 @@
 package com.mrcrayfish.furniture.network.message;
 
 import com.gamerforea.mrcrayfishfurniture.EventConfig;
-import com.gamerforea.mrcrayfishfurniture.ModUtils;
 import com.mrcrayfish.furniture.MrCrayfishFurnitureMod;
 import com.mrcrayfish.furniture.gui.containers.ContainerPresent;
 import com.mrcrayfish.furniture.gui.inventory.InventoryPresent;
@@ -44,20 +43,7 @@ public class MessagePresentContents implements IMessage, IMessageHandler<Message
 	}
 
 	@Override
-	public IMessage onMessage(final MessagePresentContents message, final MessageContext ctx)
-	{
-		ModUtils.runOnServerThread(ctx, new Runnable()
-		{
-			@Override
-			public void run()
-			{
-				MessagePresentContents.this.handleMessage(message, ctx);
-			}
-		});
-		return null;
-	}
-
-	private IMessage handleMessage(MessagePresentContents message, MessageContext ctx)
+	public IMessage onMessage(MessagePresentContents message, MessageContext ctx)
 	{
 		if (message == null || message.envelope == null)
 			return null;

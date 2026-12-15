@@ -1,7 +1,6 @@
 package com.mrcrayfish.furniture.network.message;
 
 import com.gamerforea.mrcrayfishfurniture.EventConfig;
-import com.gamerforea.mrcrayfishfurniture.ModUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
@@ -42,20 +41,7 @@ public class MessageTakeWater implements IMessage, IMessageHandler<MessageTakeWa
 	}
 
 	@Override
-	public IMessage onMessage(final MessageTakeWater message, final MessageContext ctx)
-	{
-		ModUtils.runOnServerThread(ctx, new Runnable()
-		{
-			@Override
-			public void run()
-			{
-				MessageTakeWater.this.handleMessage(ctx, message);
-			}
-		});
-		return null;
-	}
-
-	private IMessage handleMessage(MessageContext ctx, MessageTakeWater message)
+	public IMessage onMessage(MessageTakeWater message, MessageContext ctx)
 	{
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
 
