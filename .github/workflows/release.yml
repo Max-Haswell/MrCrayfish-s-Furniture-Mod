@@ -99,10 +99,10 @@ jobs:
             echo "### Установка"
             echo
             echo "1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614)."
-            echo '2. Поместите клиентский JAR в папку `mods` клиента.'
-            echo "3. На сервере используйте серверный JAR вместо клиентского."
-            echo "4. На сервере отдельно установите EventHelper версии 1.13.8 или новее. Клиентская сборка EventHelper не требует."
-            echo "5. Удалите предыдущие версии Furniture Mod на клиенте и сервере, если они имеются."
+            echo "2. На клиенте поместите \`MrCrayfish.Furniture.Mod-v${MOD_VERSION}-client.jar\` в папку \`mods\`."
+            echo "3. На сервере поместите \`MrCrayfish.Furniture.Mod-v${MOD_VERSION}-server.jar\` в папку \`mods\` вместо клиентского JAR."
+            echo "4. Установите на сервер [<ins>EventHelper</ins>](https://github.com/Max-Haswell/EventHelper/releases). Клиентская сборка EventHelper не требует."
+            echo "5. Удалите предыдущие версии MrCrayfish Furniture Mod на клиенте и сервере, если они имеются."
           } > "$NOTES_FILE"
           gh release create "$TAG" \
             "build/libs/MrCrayfish.Furniture.Mod-v${MOD_VERSION}-client.jar" \
