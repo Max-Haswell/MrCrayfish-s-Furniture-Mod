@@ -94,6 +94,8 @@ jobs:
               echo "| 1 | Начальный выпуск | [${GITHUB_SHA:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}) |"
             fi
             echo
+            echo "---"
+            echo
             echo "### Установка"
             echo
             echo "1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614)."
