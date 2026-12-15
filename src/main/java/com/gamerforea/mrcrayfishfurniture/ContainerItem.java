@@ -27,7 +27,7 @@ public abstract class ContainerItem extends Container
 			return false;
 
 		Slot slot = (Slot) this.inventorySlots.get(containerSlot);
-		return slot.inventory == this.playerInventory && slot.slotNumber == this.currentItem;
+		return slot.isSlotInInventory(this.playerInventory, this.currentItem);
 	}
 
 	protected boolean isCurrentItemHotbarSwap(int buttonType, int button)
