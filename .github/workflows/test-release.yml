@@ -25,7 +25,10 @@ jobs:
       - name: Download latest EventHelper assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./gradlew updateEventHelper
+        run: |
+          TAG="$(gh release view --repo Max-Haswell/EventHelper --json tagName --jq .tagName)"
+          echo "Downloading EventHelper release ${TAG}"
+          gh release download "$TAG" --repo Max-Haswell/EventHelper --dir lib
 
       - name: Build client and server distributions
         run: ./gradlew build

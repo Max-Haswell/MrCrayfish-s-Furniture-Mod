@@ -49,11 +49,22 @@ dependencies {
 	compile name: archivesBaseName + '-' + version + '-dev'
 }
 
-task updateEventHelper(type: Exec) {
-	workingDir projectDir
-	commandLine 'gh', 'release', 'download', '--repo', 'Max-Haswell/EventHelper', '--dir', 'lib'
-	doFirst {
-		println 'Downloading the latest EventHelper 1.7.10 release assets into lib/.'
+task updateEventHelper {
+	doLast {
+		ByteArrayOutputStream tagOutput = new ByteArrayOutputStream()
+		exec {
+			workingDir projectDir
+			commandLine 'gh', 'release', 'view', '--repo', 'Max-Haswell/EventHelper', '--json', 'tagName', '--jq', '.tagName'
+			standardOutput = tagOutput
+		}
+		String releaseTag = tagOutput.toString('UTF-8').trim()
+		if (!releaseTag)
+			throw new GradleException('Could not determine the latest EventHelper release tag.')
+		println "Downloading EventHelper ${releaseTag} assets into lib/."
+		exec {
+			workingDir projectDir
+			commandLine 'gh', 'release', 'download', releaseTag, '--repo', 'Max-Haswell/EventHelper', '--dir', 'lib'
+		}
 	}
 }
 
