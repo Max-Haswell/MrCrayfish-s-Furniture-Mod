@@ -76,6 +76,10 @@ public class ContainerWashingMachine extends Container {
             return null;
          }
 
+         if(var5.stackSize == var3.stackSize) {
+            return null;
+         }
+
          if(var5.stackSize == 0) {
             var4.putStack((ItemStack)null);
          } else {

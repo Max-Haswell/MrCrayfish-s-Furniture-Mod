@@ -80,6 +80,10 @@ public class ContainerDishwasher extends Container {
             }
          }
 
+         if(var5.stackSize == var3.stackSize) {
+            return null;
+         }
+
          if(var5.stackSize == 0) {
             var4.putStack((ItemStack)null);
          } else {
