@@ -30,8 +30,9 @@ public class MessageMineBayClosed implements IMessage, IMessageHandler<MessageMi
 			if (payment != null)
 			{
 				ItemStack dropped = payment.copy();
-				computer.clearInventory();
-				player.entityDropItem(dropped, 1.0F);
+				net.minecraft.entity.item.EntityItem entity = new net.minecraft.entity.item.EntityItem(player.worldObj, player.posX, player.posY + 1.0D, player.posZ, dropped);
+				if (player.worldObj.spawnEntityInWorld(entity))
+					computer.clearInventory();
 			}
 			computer.setTrading(false);
 			player.worldObj.markBlockForUpdate(message.x, message.y, message.z);
