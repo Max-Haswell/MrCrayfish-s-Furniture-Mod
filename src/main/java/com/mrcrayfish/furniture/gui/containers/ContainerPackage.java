@@ -79,7 +79,7 @@ public class ContainerPackage extends ContainerItem
 
 		ItemStack var3 = null;
 		Slot var4 = (Slot) this.inventorySlots.get(slot);
-		if (var4 != null && var4.getHasStack() && var4 instanceof SlotPackage)
+		if (var4 != null && var4.getHasStack())
 		{
 			ItemStack var5 = var4.getStack();
 			var3 = var5.copy();
