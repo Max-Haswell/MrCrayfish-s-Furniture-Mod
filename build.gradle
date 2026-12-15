@@ -29,17 +29,54 @@ version = "3.4.8-mc1.7.10"
 group= "cfm"
 archivesBaseName = "cfm"
 
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
 minecraft {
 	version = "1.7.10-10.13.4.1614-1.7.10"
 	runDir = "eclipse"
 }
 
+// Prefer the most recently downloaded EventHelper release; retain the original local
+// archive as a fallback until `./gradlew updateEventHelper` has been run.
+def eventHelperDevFiles = fileTree(dir: 'lib', include: 'EventHelper-*-dev.jar').files.sort { it.lastModified() }
+def eventHelperRuntimeFiles = fileTree(dir: 'lib', include: 'EventHelper-v*.jar').files.findAll { !it.name.endsWith('-dev.jar') }.sort { it.lastModified() }
+def eventHelperDev = eventHelperDevFiles ? eventHelperDevFiles.last() : file('lib/EventHelper-1.7-dev.jar')
+def eventHelperRuntime = eventHelperRuntimeFiles ? eventHelperRuntimeFiles.last() : file('lib/EventHelper-1.7-dev.jar')
+
 dependencies {
-	compile name: 'EventHelper-1.7-dev'
+	compile files(eventHelperDev)
 	compile name: archivesBaseName + '-' + version + '-dev'
+}
+
+task updateEventHelper(type: Exec) {
+	workingDir projectDir
+	commandLine 'gh', 'release', 'download', '--repo', 'Max-Haswell/EventHelper', '--dir', 'lib'
+	doFirst {
+		println 'Downloading the latest EventHelper 1.7.10 release assets into lib/.'
+	}
 }
 
 jar {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from zipTree('lib/' + archivesBaseName + '-' + version + '.jar')
 }
+
+// Client distribution: the mod plus the upstream Furniture Mod classes, without EventHelper.
+task clientJar(type: Jar) {
+	classifier = 'client'
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from sourceSets.main.output
+	from zipTree('lib/' + archivesBaseName + '-' + version + '.jar')
+}
+
+// Server distribution: includes EventHelper so server operators can install one jar.
+task serverJar(type: Jar) {
+	classifier = 'server'
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from sourceSets.main.output
+	from zipTree('lib/' + archivesBaseName + '-' + version + '.jar')
+	from zipTree(eventHelperRuntime)
+}
+
+build.dependsOn clientJar, serverJar

@@ -1,7 +1,8 @@
 package com.gamerforea.mrcrayfishfurniture;
 
-import com.gamerforea.eventhelper.util.FastUtils;
 import net.minecraftforge.common.config.Configuration;
+
+import java.io.File;
 
 public final class EventConfig
 {
@@ -11,7 +12,7 @@ public final class EventConfig
 	{
 		try
 		{
-			Configuration cfg = FastUtils.getConfig("MrCrayfishFurniture");
+			Configuration cfg = new Configuration(new File("config", "MrCrayfishFurniture.cfg"));
 			String c = Configuration.CATEGORY_GENERAL;
 			debug = cfg.getBoolean("debug", c, debug, "Вывод отладочной информации в лог");
 			cfg.save();

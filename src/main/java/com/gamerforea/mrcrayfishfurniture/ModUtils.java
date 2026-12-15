@@ -1,9 +1,10 @@
 package com.gamerforea.mrcrayfishfurniture;
 
-import com.gamerforea.eventhelper.util.FastUtils;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.common.util.FakePlayerFactory;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -17,10 +18,8 @@ public final class ModUtils
 
 	public static FakePlayer getModFake(World world)
 	{
-		if (player == null)
-			player = FastUtils.getFake(world, profile);
-		else
-			player.worldObj = world;
+		if (player == null || player.worldObj != world)
+			player = FakePlayerFactory.get((WorldServer) world, profile);
 
 		return player;
 	}

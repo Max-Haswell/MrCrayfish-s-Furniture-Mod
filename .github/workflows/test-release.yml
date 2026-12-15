@@ -1,0 +1,44 @@
+name: Test release
+
+on:
+  push:
+    branches:
+      - arena/1a331d84-mrcrayfish-s-furniture-mod
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Download latest EventHelper assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./gradlew updateEventHelper
+
+      - name: Build client and server distributions
+        run: ./gradlew build
+
+      - name: Publish test prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="test-1.7.10-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" \
+            build/libs/cfm-3.4.8-mc1.7.10-client.jar \
+            build/libs/cfm-3.4.8-mc1.7.10-server.jar \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Test build $TAG" \
+            --notes "Automated test prerelease from commit ${GITHUB_SHA}. Client jar does not bundle EventHelper; server jar bundles the latest EventHelper release." \
+            --prerelease
