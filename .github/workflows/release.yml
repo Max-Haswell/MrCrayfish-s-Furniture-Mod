@@ -66,7 +66,7 @@ jobs:
           LATEST_TAG="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)"
           NOTES_FILE="release-notes.md"
           {
-            echo "## Внесённые изменения"
+            echo "**Внесённые изменения**"
             echo
             echo "| # | Описание изменения | Коммит |"
             echo "|---:|---|---|"
@@ -94,7 +94,7 @@ jobs:
               echo "| 1 | Начальный выпуск | [${GITHUB_SHA:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}) |"
             fi
             echo
-            echo "## Установка"
+            echo "**Установка**"
             echo
             echo "1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614)."
             echo '2. Поместите клиентский JAR в папку `mods` клиента.'
