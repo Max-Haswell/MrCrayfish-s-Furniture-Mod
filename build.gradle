@@ -23,6 +23,10 @@ repositories {
 		name = "forge"
 		url = "https://maven.minecraftforge.net"
 	}
+	maven {
+		name = "mcmoddevForgeMirror"
+		url = "https://maven.mcmoddev.com"
+	}
 	mavenCentral()
 	flatDir {
 		dirs 'lib'
