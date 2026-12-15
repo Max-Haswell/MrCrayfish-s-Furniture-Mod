@@ -24,8 +24,8 @@ repositories {
 		url = "https://maven.minecraftforge.net"
 	}
 	maven {
-		name = "mcmoddevForgeMirror"
-		url = "https://maven.mcmoddev.com"
+		name = "legacyForgeMirror"
+		url = "https://maven.covertdragon.team/repository/internal/"
 	}
 	mavenCentral()
 	flatDir {
