@@ -77,6 +77,9 @@ public class TileEntityToaster extends TileEntity {
          } else {
             ++this.toastingTime;
          }
+         if(!super.worldObj.isRemote) {
+            this.markDirty();
+         }
       }
 
    }

@@ -112,6 +112,9 @@ public class TileEntityDishwasher extends TileEntity implements ISidedInventory 
          }
 
          ++this.timer;
+         if(!super.worldObj.isRemote) {
+            this.markDirty();
+         }
       }
 
    }

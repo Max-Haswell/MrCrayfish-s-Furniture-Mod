@@ -167,10 +167,21 @@ public class TileEntityFreezer extends TileEntity implements ISidedInventory {
    private boolean canSolidify() {
       if(this.freezerItemStacks[0] == null) {
          return false;
-      } else {
-         RecipeData data = Recipes.getFreezerRecipeFromInput(this.freezerItemStacks[0]);
-         return data == null?false:(this.freezerItemStacks[2] == null?true:(this.freezerItemStacks[2].getItem() != data.getOutput().getItem()?false:(this.freezerItemStacks[2].stackSize < this.getInventoryStackLimit() && this.freezerItemStacks[2].stackSize < this.freezerItemStacks[2].getMaxStackSize()?true:this.freezerItemStacks[2].stackSize < data.getOutput().getMaxStackSize())));
       }
+
+      RecipeData data = Recipes.getFreezerRecipeFromInput(this.freezerItemStacks[0]);
+      if(data == null || data.getOutput() == null || data.getOutput().stackSize <= 0) {
+         return false;
+      }
+
+      ItemStack output = data.getOutput();
+      ItemStack existing = this.freezerItemStacks[2];
+      if(existing == null) {
+         return output.stackSize <= this.getInventoryStackLimit() && output.stackSize <= output.getMaxStackSize();
+      }
+
+      int maxStackSize = Math.min(this.getInventoryStackLimit(), Math.min(existing.getMaxStackSize(), output.getMaxStackSize()));
+      return existing.isItemEqual(output) && ItemStack.areItemStackTagsEqual(existing, output) && existing.stackSize + output.stackSize <= maxStackSize;
    }
 
    public void solidifyItem() {

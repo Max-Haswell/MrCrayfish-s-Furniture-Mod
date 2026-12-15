@@ -79,6 +79,9 @@ public class TileEntityMicrowave extends TileEntity implements ISidedInventory {
 
             ++this.timer;
          }
+         if(!super.worldObj.isRemote) {
+            this.markDirty();
+         }
       }
 
    }

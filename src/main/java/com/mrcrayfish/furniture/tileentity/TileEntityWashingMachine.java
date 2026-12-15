@@ -116,6 +116,9 @@ public class TileEntityWashingMachine extends TileEntity implements ISidedInvent
          }
 
          ++this.timer;
+         if(!super.worldObj.isRemote) {
+            this.markDirty();
+         }
       }
 
    }
