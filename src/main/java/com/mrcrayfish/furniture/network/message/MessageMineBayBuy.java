@@ -59,6 +59,9 @@ public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineB
 	@Override
 	public IMessage onMessage(MessageMineBayBuy message, MessageContext ctx)
 	{
+		if (message == null || ctx == null || ctx.getServerHandler() == null)
+			return null;
+
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
 		if (player == null || !(player.openContainer instanceof ContainerComputer))
 			return null;
@@ -69,14 +72,14 @@ public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineB
 			return null;
 
 		TileEntityComputer computer = (TileEntityComputer) computerContainer.computerInventory;
-		if (computer.xCoord != this.x || computer.yCoord != this.y || computer.zCoord != this.z || player.worldObj.getTileEntity(this.x, this.y, this.z) != computer || !computer.isUseableByPlayer(player))
+		if (computer.xCoord != message.x || computer.yCoord != message.y || computer.zCoord != message.z || player.worldObj.getTileEntity(message.x, message.y, message.z) != computer || !computer.isUseableByPlayer(player))
 			return null;
 
 		RecipeData[] recipes = Recipes.getMineBayItems();
-		if (recipes == null || this.itemNum < 0 || this.itemNum >= recipes.length)
+		if (recipes == null || message.itemNum < 0 || message.itemNum >= recipes.length)
 			return null;
 
-		RecipeData recipe = recipes[this.itemNum];
+		RecipeData recipe = recipes[message.itemNum];
 		if (recipe == null || recipe.getPrice() <= 0)
 			return null;
 

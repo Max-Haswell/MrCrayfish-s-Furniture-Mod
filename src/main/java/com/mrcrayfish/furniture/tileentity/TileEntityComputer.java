@@ -1,5 +1,7 @@
 package com.mrcrayfish.furniture.tileentity;
 
+import com.mrcrayfish.furniture.api.RecipeData;
+import com.mrcrayfish.furniture.api.Recipes;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
@@ -64,7 +66,7 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	@Override
 	public void setInventorySlotContents(int slot, ItemStack stack)
 	{
-		if (slot != 0)
+		if (slot != 0 || (stack != null && !this.isItemValidForSlot(slot, stack)))
 			return;
 		// TODO gamerforEA code start
 		if (stack != null && stack.stackSize <= 0)
@@ -110,6 +112,7 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	{
 		super.readFromNBT(par1NBTTagCompound);
 		this.stockNum = par1NBTTagCompound.getInteger("StockNum");
+		this.paySlot = par1NBTTagCompound.hasKey("Payment", 10) ? ItemStack.loadItemStackFromNBT(par1NBTTagCompound.getCompoundTag("Payment")) : null;
 	}
 
 	@Override
@@ -117,6 +120,10 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	{
 		super.writeToNBT(par1NBTTagCompound);
 		par1NBTTagCompound.setInteger("StockNum", this.stockNum);
+		if (this.paySlot != null)
+			par1NBTTagCompound.setTag("Payment", this.paySlot.writeToNBT(new NBTTagCompound()));
+		else
+			par1NBTTagCompound.removeTag("Payment");
 	}
 
 	public void setBrowsingInfo(int stockNum)
@@ -182,8 +189,19 @@ public class TileEntityComputer extends TileEntity implements IInventory
 	}
 
 	@Override
-	public boolean isItemValidForSlot(int i, ItemStack itemstack)
+	public boolean isItemValidForSlot(int slot, ItemStack stack)
 	{
+		if (slot != 0 || stack == null)
+			return false;
+
+		RecipeData[] recipes = Recipes.getMineBayItems();
+		if (recipes == null)
+			return false;
+		for (RecipeData recipe : recipes)
+		{
+			if (recipe != null && recipe.getCurrency() != null && stack.isItemEqual(recipe.getCurrency()))
+				return true;
+		}
 		return false;
 	}
 

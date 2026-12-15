@@ -17,7 +17,6 @@ public class InventoryPackage extends InventoryBasic
 
 	// TODO gamerforEA code replace, old code:
 	// protected static ItemStack packag3;
-	protected static ItemStack packag3Static;
 	protected ItemStack packag3;
 	// TODO gamerforEA code end
 
@@ -30,9 +29,6 @@ public class InventoryPackage extends InventoryBasic
 		this.playerEntity = player;
 		this.packag3 = packag3;
 
-		// TODO gamerforEA code start
-		packag3Static = packag3;
-		// TODO gamerforEA code end
 
 		if (!this.hasInventory())
 		{
@@ -52,15 +48,9 @@ public class InventoryPackage extends InventoryBasic
 
 	}
 
-	public static boolean isSigned()
+	public boolean isSigned()
 	{
-		/* TODO gamerforEA code replace, old code:
-		boolean isValid = false;
-		if (packag3.getItem() == MrCrayfishFurnitureMod.itemPackageSigned)
-			isValid = true;
-		return isValid; */
-		return packag3Static != null && packag3Static.getItem() == MrCrayfishFurnitureMod.itemEnvelopeSigned;
-		// TODO gamerforEA code end
+		return this.packag3 != null && this.packag3.getItem() == MrCrayfishFurnitureMod.itemPackageSigned;
 	}
 
 	@Override

@@ -17,7 +17,6 @@ public class InventoryEnvelope extends InventoryBasic
 
 	// TODO gamerforEA code replace, old code:
 	// protected static ItemStack envelope;
-	protected static ItemStack envelopeStatic;
 	protected ItemStack envelope;
 	// TODO gamerforEA code end
 
@@ -30,9 +29,6 @@ public class InventoryEnvelope extends InventoryBasic
 		this.playerEntity = player;
 		this.envelope = envelope;
 
-		// TODO gamerforEA code start
-		envelopeStatic = envelope;
-		// TODO gamerforEA code end
 
 		if (!this.hasInventory())
 		{
@@ -52,15 +48,9 @@ public class InventoryEnvelope extends InventoryBasic
 
 	}
 
-	public static boolean isSigned()
+	public boolean isSigned()
 	{
-		/* TODO gamerforEA code replace, old code:
-		boolean isValid = false;
-		if (envelope.getItem() == MrCrayfishFurnitureMod.itemEnvelopeSigned)
-			isValid = true;
-		return isValid; */
-		return envelopeStatic != null && envelopeStatic.getItem() == MrCrayfishFurnitureMod.itemEnvelopeSigned;
-		// TODO gamerforEA code end
+		return this.envelope != null && this.envelope.getItem() == MrCrayfishFurnitureMod.itemEnvelopeSigned;
 	}
 
 	@Override
