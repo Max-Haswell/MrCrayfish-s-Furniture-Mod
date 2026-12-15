@@ -55,35 +55,8 @@ minecraft {
 	runDir = "eclipse"
 }
 
-// Prefer the most recently downloaded EventHelper release; retain the original local
-// archive as a fallback until `./gradlew updateEventHelper` has been run.
-def eventHelperDevFiles = fileTree(dir: 'lib', include: 'EventHelper-*-dev.jar').files.sort { it.lastModified() }
-def eventHelperRuntimeFiles = fileTree(dir: 'lib', include: 'EventHelper-v*.jar').files.findAll { !it.name.endsWith('-dev.jar') }.sort { it.lastModified() }
-def eventHelperDev = eventHelperDevFiles ? eventHelperDevFiles.last() : file('lib/EventHelper-1.7-dev.jar')
-def eventHelperRuntime = eventHelperRuntimeFiles ? eventHelperRuntimeFiles.last() : file('lib/EventHelper-1.7-dev.jar')
-
 dependencies {
-	compile files(eventHelperDev)
 	compile name: archivesBaseName + '-' + version + '-dev'
-}
-
-task updateEventHelper {
-	doLast {
-		ByteArrayOutputStream tagOutput = new ByteArrayOutputStream()
-		exec {
-			workingDir projectDir
-			commandLine 'gh', 'release', 'view', '--repo', 'Max-Haswell/EventHelper', '--json', 'tagName', '--jq', '.tagName'
-			standardOutput = tagOutput
-		}
-		String releaseTag = tagOutput.toString('UTF-8').trim()
-		if (!releaseTag)
-			throw new GradleException('Could not determine the latest EventHelper release tag.')
-		println "Downloading EventHelper ${releaseTag} assets into lib/."
-		exec {
-			workingDir projectDir
-			commandLine 'gh', 'release', 'download', releaseTag, '--repo', 'Max-Haswell/EventHelper', '--dir', 'lib'
-		}
-	}
 }
 
 jar {
@@ -104,8 +77,10 @@ task serverJar(type: Jar) {
 	classifier = 'server'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from sourceSets.main.output
-	from zipTree('lib/' + archivesBaseName + '-' + version + '.jar')
-	from zipTree(eventHelperRuntime)
+	from(zipTree('lib/' + archivesBaseName + '-' + version + '.jar')) {
+		exclude 'mcmod.info'
+	}
+	from 'src/server/resources'
 }
 
 build.dependsOn clientJar, serverJar

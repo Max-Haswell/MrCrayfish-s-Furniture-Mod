@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "cfm",
+    "name": "MrCrayfish's Furniture Mod",
+    "description": "Furniture Mod 3.4.8 for Minecraft 1.7.10; server distribution requires EventHelper 1.13.8 or newer.",
+    "version": "3.4.8",
+    "mcversion": "1.7.10",
+    "url": "https://www.mrcrayfish.com/",
+    "authorList": ["MrCrayfish"],
+    "dependencies": ["required-after:EventHelper@[1.13.8,)"]
+  }
+]

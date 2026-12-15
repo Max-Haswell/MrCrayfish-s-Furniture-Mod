@@ -22,14 +22,6 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Download latest EventHelper assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="$(gh release view --repo Max-Haswell/EventHelper --json tagName --jq .tagName)"
-          echo "Downloading EventHelper release ${TAG}"
-          gh release download "$TAG" --repo Max-Haswell/EventHelper --dir lib
-
       - name: Build client and server distributions
         run: ./gradlew build
 
@@ -43,5 +35,5 @@ jobs:
             build/libs/cfm-3.4.8-mc1.7.10-server.jar \
             --repo "$GITHUB_REPOSITORY" \
             --title "Test build $TAG" \
-            --notes "Automated test prerelease from commit ${GITHUB_SHA}. Client jar does not bundle EventHelper; server jar bundles the latest EventHelper release." \
+            --notes "Automated test prerelease from commit ${GITHUB_SHA}. Client jar does not require EventHelper; server jar requires EventHelper 1.13.8 or newer installed separately." \
             --prerelease
