@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.network.message;
 
+import com.mrcrayfish.furniture.gui.containers.ContainerDishwasher;
 import com.mrcrayfish.furniture.tileentity.TileEntityDishwasher;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -19,8 +20,9 @@ public class MessageDishwasher implements IMessage, IMessageHandler<MessageDishw
 	{
 		if (message == null || ctx == null || ctx.getServerHandler() == null || (message.type != 0 && message.type != 1)) return null;
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+		if (player == null || !(player.openContainer instanceof ContainerDishwasher)) return null;
 		TileEntity tile = PacketValidation.getNearbyTile(player, message.x, message.y, message.z);
-		if (tile instanceof TileEntityDishwasher)
+		if (tile instanceof TileEntityDishwasher && ((ContainerDishwasher) player.openContainer).getDishwasherInventory() == tile)
 		{
 			if (message.type == 0) ((TileEntityDishwasher) tile).startWashing();
 			else ((TileEntityDishwasher) tile).stopWashing();

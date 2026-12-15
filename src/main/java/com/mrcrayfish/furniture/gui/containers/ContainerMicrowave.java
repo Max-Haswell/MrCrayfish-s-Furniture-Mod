@@ -30,6 +30,10 @@ public class ContainerMicrowave extends Container {
 
    }
 
+   public TileEntityMicrowave getMicrowaveInventory() {
+      return this.microwaveInventory;
+   }
+
    public boolean canInteractWith(EntityPlayer player) {
       return this.microwaveInventory != null && this.microwaveInventory.isUseableByPlayer(player);
    }

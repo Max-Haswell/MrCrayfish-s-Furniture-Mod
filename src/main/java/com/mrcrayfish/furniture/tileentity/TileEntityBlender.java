@@ -105,7 +105,7 @@ public class TileEntityBlender extends TileEntity {
       nbt.setIntArray("Colour", new int[]{this.currentRed, this.currentGreen, this.currentBlue});
       nbt.setInteger("HealAmount", this.healAmount);
       cup.setTagCompound(nbt);
-      cup.setStackDisplayName(new String(this.drinkName));
+      cup.setStackDisplayName(this.drinkName == null ? "" : this.drinkName);
       return cup;
    }
 

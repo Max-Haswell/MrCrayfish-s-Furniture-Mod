@@ -21,7 +21,7 @@ public class MessageMineBayBrowse implements IMessage, IMessageHandler<MessageMi
 	{
 		if (message == null || ctx == null || ctx.getServerHandler() == null) return null;
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
-		if (!(player.openContainer instanceof ContainerComputer)) return null;
+		if (player == null || !(player.openContainer instanceof ContainerComputer)) return null;
 		ContainerComputer container = (ContainerComputer) player.openContainer;
 		TileEntity tile = PacketValidation.getNearbyTile(player, message.x, message.y, message.z);
 		com.mrcrayfish.furniture.api.RecipeData[] recipes = Recipes.getMineBayItems();

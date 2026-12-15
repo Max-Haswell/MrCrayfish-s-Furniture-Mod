@@ -28,7 +28,7 @@ public class TileEntityMicrowave extends TileEntity implements ISidedInventory {
    public void startCooking() {
       if(this.item != null) {
          RecipeData data = RecipeAPI.getMicrowaveRecipeFromIngredients(this.item);
-         if(data != null) {
+         if(data != null && data.getOutput() != null && data.getOutput().stackSize > 0) {
             this.cooking = true;
          }
       }
@@ -56,7 +56,7 @@ public class TileEntityMicrowave extends TileEntity implements ISidedInventory {
          if(this.progress >= 40) {
             if(this.item != null) {
                RecipeData data = RecipeAPI.getMicrowaveRecipeFromIngredients(this.item);
-               if(data != null) {
+               if(data != null && data.getOutput() != null && data.getOutput().stackSize > 0) {
                   this.item = data.getOutput().copy();
                }
             }

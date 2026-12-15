@@ -86,7 +86,7 @@ public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineB
 		ItemStack payment = computer.getStackInSlot(0);
 		ItemStack currency = recipe.getCurrency();
 		ItemStack product = recipe.getInput();
-		if (payment == null || currency == null || product == null || payment.stackSize < recipe.getPrice() || currency.stackSize <= 0 || product.stackSize <= 0 || !payment.isItemEqual(currency))
+		if (payment == null || currency == null || product == null || payment.stackSize < recipe.getPrice() || currency.stackSize <= 0 || product.stackSize <= 0 || (!payment.isItemEqual(currency) || !ItemStack.areItemStackTagsEqual(payment, currency)))
 			return null;
 
 		World world = player.worldObj;

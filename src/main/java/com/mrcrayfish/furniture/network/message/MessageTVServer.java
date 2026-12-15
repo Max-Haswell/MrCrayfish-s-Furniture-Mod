@@ -19,7 +19,7 @@ public class MessageTVServer implements IMessage, IMessageHandler<MessageTVServe
 	@Override public void toBytes(ByteBuf buf) { buf.writeInt(this.channel); buf.writeInt(this.x); buf.writeInt(this.y); buf.writeInt(this.z); }
 	@Override public IMessage onMessage(MessageTVServer message, MessageContext ctx)
 	{
-		if (message == null || ctx == null || ctx.getServerHandler() == null) return null;
+		if (message == null || ctx == null || ctx.getServerHandler() == null || message.channel < 0 || message.channel > 3) return null;
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
 		TileEntity tile = PacketValidation.getNearbyTile(player, message.x, message.y, message.z);
 		if (!(tile instanceof TileEntityTV)) return null;

@@ -33,7 +33,7 @@ public class TileEntityChoppingBoard extends TileEntity {
    public void chopFood(ItemStack knife) {
       if(this.food != null) {
          RecipeData data = RecipeAPI.getChoppingBoardRecipeFromInput(this.food);
-         if(data != null) {
+         if(data != null && data.getOutput() != null && data.getOutput().stackSize > 0) {
             if(!super.worldObj.isRemote) {
                EntityItem entityItem = new EntityItem(super.worldObj, (double)super.xCoord + 0.5D, (double)super.yCoord + 0.2D, (double)super.zCoord + 0.5D, data.getOutput().copy());
                super.worldObj.spawnEntityInWorld(entityItem);

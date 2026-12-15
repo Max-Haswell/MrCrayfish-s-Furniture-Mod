@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.network.message;
 
+import com.mrcrayfish.furniture.gui.containers.ContainerMicrowave;
 import com.mrcrayfish.furniture.tileentity.TileEntityMicrowave;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -19,8 +20,9 @@ public class MessageMicrowave implements IMessage, IMessageHandler<MessageMicrow
 	{
 		if (message == null || ctx == null || ctx.getServerHandler() == null || (message.type != 0 && message.type != 1)) return null;
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+		if (player == null || !(player.openContainer instanceof ContainerMicrowave)) return null;
 		TileEntity tile = PacketValidation.getNearbyTile(player, message.x, message.y, message.z);
-		if (tile instanceof TileEntityMicrowave)
+		if (tile instanceof TileEntityMicrowave && ((ContainerMicrowave) player.openContainer).getMicrowaveInventory() == tile)
 		{
 			if (message.type == 0) ((TileEntityMicrowave) tile).startCooking();
 			else ((TileEntityMicrowave) tile).stopCooking();

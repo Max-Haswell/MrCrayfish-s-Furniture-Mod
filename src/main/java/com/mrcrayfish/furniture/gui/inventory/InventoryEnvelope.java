@@ -67,7 +67,7 @@ public class InventoryEnvelope extends InventoryBasic
 
 	protected static int getInventorySize()
 	{
-		return 6;
+		return 2;
 	}
 
 	protected boolean hasInventory()
@@ -126,15 +126,27 @@ public class InventoryEnvelope extends InventoryBasic
 
 		NBTTagList itemList = NBTHelper.getCompoundTag(this.envelope, "Envelope").getTagList("Items", 10);
 
+		boolean migratedHiddenItems = false;
 		for (int i = 0; i < itemList.tagCount(); ++i)
 		{
 			NBTTagCompound slotEntry = itemList.getCompoundTagAt(i);
 			int j = slotEntry.getByte("Slot") & 255;
-			if (j >= 0 && j < this.getSizeInventory())
-				this.setInventorySlotContents(j, ItemStack.loadItemStackFromNBT(slotEntry));
+			ItemStack stack = ItemStack.loadItemStackFromNBT(slotEntry);
+			if (stack == null)
+				continue;
+			if (j < this.getSizeInventory())
+				this.setInventorySlotContents(j, stack);
+			else if (j < 6 && this.playerEntity != null && this.playerEntity.worldObj != null && !this.playerEntity.worldObj.isRemote)
+			{
+				if (!this.playerEntity.inventory.addItemStackToInventory(stack))
+					this.playerEntity.worldObj.spawnEntityInWorld(new net.minecraft.entity.item.EntityItem(this.playerEntity.worldObj, this.playerEntity.posX, this.playerEntity.posY, this.playerEntity.posZ, stack));
+				migratedHiddenItems = true;
+			}
 		}
 
 		this.reading = false;
+		if (migratedHiddenItems)
+			this.writeToNBT();
 	}
 
 	protected void writeToNBT()

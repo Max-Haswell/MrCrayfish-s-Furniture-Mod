@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.network.message;
 
+import com.mrcrayfish.furniture.gui.containers.ContainerBin;
 import com.mrcrayfish.furniture.tileentity.TileEntityBin;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -24,8 +25,10 @@ public class MessageEmptyBin implements IMessage, IMessageHandler<MessageEmptyBi
 		if (message == null || ctx == null || ctx.getServerHandler() == null)
 			return null;
 		EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+		if (player == null || !(player.openContainer instanceof ContainerBin))
+			return null;
 		TileEntity tile = PacketValidation.getNearbyTile(player, message.x, message.y, message.z);
-		if (tile instanceof TileEntityBin)
+		if (tile instanceof TileEntityBin && ((ContainerBin) player.openContainer).getBinInventory() == tile)
 		{
 			((TileEntityBin) tile).empty();
 			player.worldObj.markBlockForUpdate(message.x, message.y, message.z);

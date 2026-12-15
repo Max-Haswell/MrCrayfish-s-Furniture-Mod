@@ -46,6 +46,10 @@ public class ContainerDishwasher extends Container {
 
    }
 
+   public TileEntityDishwasher getDishwasherInventory() {
+      return this.dishwasherInventory;
+   }
+
    public boolean canInteractWith(EntityPlayer player) {
       return this.dishwasherInventory != null && this.dishwasherInventory.isUseableByPlayer(player);
    }

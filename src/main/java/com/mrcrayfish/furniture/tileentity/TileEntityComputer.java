@@ -199,7 +199,7 @@ public class TileEntityComputer extends TileEntity implements IInventory
 			return false;
 		for (RecipeData recipe : recipes)
 		{
-			if (recipe != null && recipe.getCurrency() != null && stack.isItemEqual(recipe.getCurrency()))
+			if (recipe != null && recipe.getCurrency() != null && stack.isItemEqual(recipe.getCurrency()) && ItemStack.areItemStackTagsEqual(stack, recipe.getCurrency()))
 				return true;
 		}
 		return false;

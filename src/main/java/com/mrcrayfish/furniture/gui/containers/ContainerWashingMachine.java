@@ -38,6 +38,10 @@ public class ContainerWashingMachine extends Container {
 
    }
 
+   public TileEntityWashingMachine getWashingMachineInventory() {
+      return this.washingMachineInventory;
+   }
+
    public boolean canInteractWith(EntityPlayer player) {
       return this.washingMachineInventory != null && this.washingMachineInventory.isUseableByPlayer(player);
    }
@@ -55,7 +59,7 @@ public class ContainerWashingMachine extends Container {
          } else if(par2 > 4) {
             RecipeData data = RecipeAPI.getWashingMachineRecipeFromInput(var5);
             if(data != null) {
-               if(data.getInput().getItem() instanceof ItemArmor) {
+               if(data.getInput() != null && data.getInput().getItem() instanceof ItemArmor) {
                   ItemArmor armour = (ItemArmor)data.getInput().getItem();
                   if(!this.mergeItemStack(var5, armour.armorType, armour.armorType + 1, true)) {
                      return null;

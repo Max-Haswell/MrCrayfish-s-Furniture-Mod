@@ -16,7 +16,19 @@ public class TileEntityToaster extends TileEntity {
    private int toastingTime = 0;
    private boolean toasting = false;
 
+   public boolean hasEmptySlot() {
+      for(int i = 0; i < this.slots.length; ++i) {
+         if(this.slots[i] == null) {
+            return true;
+         }
+      }
+      return false;
+   }
+
    public void addSlice(ItemStack item) {
+      if(item == null) {
+         return;
+      }
       for(int i = 0; i < this.slots.length; ++i) {
          if(this.slots[i] == null) {
             this.slots[i] = item.copy();
@@ -58,13 +70,14 @@ public class TileEntityToaster extends TileEntity {
          if(this.toastingTime == 200) {
             for(int i = 0; i < this.slots.length; ++i) {
                if(this.slots[i] != null) {
-                  if(!super.worldObj.isRemote) {
-                     RecipeData data = RecipeAPI.getToasterRecipeFromInput(this.slots[i]);
-                     EntityItem entityItem = new EntityItem(super.worldObj, (double)super.xCoord + 0.5D, (double)super.yCoord + 0.6D, (double)super.zCoord + 0.5D, data.getOutput().copy());
-                     super.worldObj.spawnEntityInWorld(entityItem);
+                  RecipeData data = RecipeAPI.getToasterRecipeFromInput(this.slots[i]);
+                  if(data != null && data.getOutput() != null && data.getOutput().stackSize > 0) {
+                     if(!super.worldObj.isRemote) {
+                        EntityItem entityItem = new EntityItem(super.worldObj, (double)super.xCoord + 0.5D, (double)super.yCoord + 0.6D, (double)super.zCoord + 0.5D, data.getOutput().copy());
+                        super.worldObj.spawnEntityInWorld(entityItem);
+                     }
+                     this.slots[i] = null;
                   }
-
-                  this.slots[i] = null;
                }
             }
 

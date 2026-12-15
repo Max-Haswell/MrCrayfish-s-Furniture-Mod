@@ -70,12 +70,18 @@ public class MessageEnvelope implements IMessage, IMessageHandler<MessageEnvelop
 				InventoryEnvelope inventoryEnvelope = (InventoryEnvelope) inventory;
 				NBTTagCompound nbt = itemInHand.hasTagCompound() ? (NBTTagCompound) itemInHand.getTagCompound().copy() : new NBTTagCompound();
 				inventoryEnvelope.writeToNBT(nbt);
+				boolean hasContents = false;
+				for (int slot = 0; slot < inventoryEnvelope.getSizeInventory(); slot++)
+				{
+					ItemStack content = inventoryEnvelope.getStackInSlot(slot);
+					hasContents |= content != null && content.stackSize > 0;
+				}
 				nbt.setString("Author", playerName);
 
 				ItemStack signedMail = new ItemStack(MrCrayfishFurnitureMod.itemEnvelopeSigned);
 				signedMail.setTagCompound(nbt);
 				signedMail.setStackDisplayName("Mail");
-				if (ItemStack.areItemStacksEqual(signedMail, signedMailInPacket))
+				if (hasContents && ItemStack.areItemStacksEqual(signedMail, signedMailInPacket))
 				{
 					success = true;
 					player.setCurrentItemOrArmor(0, signedMail);
