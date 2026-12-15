@@ -30,7 +30,7 @@ jobs:
         run: |
           git fetch --tags --force
           LATEST_TAG="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)"
-          if [[ "$LATEST_TAG" =~ ^cfm-v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+          if [[ "$LATEST_TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
             MAJOR="${BASH_REMATCH[1]}"
             MINOR="${BASH_REMATCH[2]}"
             PATCH="${BASH_REMATCH[3]}"
@@ -62,11 +62,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="cfm-v${MOD_VERSION}"
+          TAG="v${MOD_VERSION}"
+          LATEST_TAG="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          NOTES_FILE="release-notes.md"
+          {
+            echo "## Внесённые изменения"
+            echo
+            echo "| # | Описание изменения | Коммит |"
+            echo "|---:|---|---|"
+            if [[ "$LATEST_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              git log --reverse --format='%H%x09%s' "${LATEST_TAG}..${GITHUB_SHA}" | awk -F '\t' '{ hash=$1; subject=$2; short=substr(hash,1,7); printf "| %d | %s | [%s](https://github.com/%s/commit/%s) |\n", ++n, subject, short, ENVIRON["GITHUB_REPOSITORY"], hash }'
+            else
+              echo "| 1 | Начальный выпуск | [${GITHUB_SHA:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}) |"
+            fi
+            echo
+            echo "## Установка"
+            echo
+            echo "1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614)."
+            echo '2. Поместите клиентский JAR в папку `mods` клиента.'
+            echo "3. На сервере используйте серверный JAR вместо клиентского."
+            echo "4. На сервере отдельно установите EventHelper версии 1.13.8 или новее. Клиентская сборка EventHelper не требует."
+            echo "5. Удалите предыдущие версии Furniture Mod на клиенте и сервере, если они имеются."
+          } > "$NOTES_FILE"
           gh release create "$TAG" \
             "build/libs/MrCrayfish.Furniture.Mod-v${MOD_VERSION}-client.jar" \
             "build/libs/MrCrayfish.Furniture.Mod-v${MOD_VERSION}-server.jar" \
             --repo "$GITHUB_REPOSITORY" \
             --title "MrCrayfish Furniture Mod - v${MOD_VERSION}" \
-            --notes "Automated release from commit ${GITHUB_SHA}. Client jar does not require EventHelper; server jar requires EventHelper 1.13.8 or newer installed separately." \
+            --notes-file "$NOTES_FILE" \
             --latest
