@@ -14,7 +14,7 @@ public class ConfigurationHandler {
    public static final String CATEGORY_SETTINGS = "settings";
    public static String[] items = new String[0];
    public static boolean canDisplay = false;
-   public static boolean api_debug = true;
+   public static boolean api_debug = false;
    public static boolean printer_1 = true;
    public static boolean printer_2 = true;
    public static boolean oven_1 = true;
@@ -104,7 +104,7 @@ public class ConfigurationHandler {
    }
 
    public static void loadConfig(boolean shouldChange) {
-      api_debug = config.getBoolean("recipe-api-debug", "settings", true, "If true, prints out information about RecipeAPI. Recommended \'true\' for people trying to add custom recipe.");
+      api_debug = config.getBoolean("recipe-api-debug", "settings", api_debug, "If true, prints out information about RecipeAPI. Recommended \'true\' for people trying to add custom recipe.");
       canDisplay = config.getBoolean("display", "settings", canDisplay, "Enabled or disable the welcome message");
       items = config.getStringList("custom-recipes", "recipe-api", items, "Insert custom recipes here");
       config.addCustomCategoryComment("recipe-settings", "Enabled or disable the default recipes");
