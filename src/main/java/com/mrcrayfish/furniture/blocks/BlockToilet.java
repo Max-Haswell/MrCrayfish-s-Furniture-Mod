@@ -65,9 +65,9 @@ public class BlockToilet extends BlockSittable {
             par5EntityPlayer.addChatComponentMessage(new ChatComponentText(StatCollector.translateToLocal("message.cfm.toilet.farts")));
          }
       } else {
-         for(EntityItem item : par1World.getEntitiesWithinAABB(EntityItem.class, AxisAlignedBB.getBoundingBox((double)par2, (double)par3, (double)par4, (double)par2 + 1.0D, (double)par3 + 1.0D, (double)par4 + 1.0D).expand(1.0D, 1.0D, 1.0D))) {
-            item.setDead();
-         }
+		for (Object entity : par1World.getEntitiesWithinAABB(EntityItem.class, AxisAlignedBB.getBoundingBox((double)par2, (double)par3, (double)par4, (double)par2 + 1.0D, (double)par3 + 1.0D, (double)par4 + 1.0D).expand(1.0D, 1.0D, 1.0D))) {
+			((EntityItem) entity).setDead();
+		}
 
          par1World.playSoundEffect((double)par2, (double)par3, (double)par4, "cfm:flush", 0.75F, 1.0F);
       }
