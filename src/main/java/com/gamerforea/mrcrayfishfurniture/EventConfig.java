@@ -12,7 +12,11 @@ public final class EventConfig
 	{
 		try
 		{
-			Configuration cfg = new Configuration(new File("config", "MrCrayfishFurniture.cfg"));
+			File configDirectory = new File("config", "Events");
+			if (!configDirectory.isDirectory() && !configDirectory.mkdirs())
+				throw new IllegalStateException("Failed to create config directory: " + configDirectory);
+
+			Configuration cfg = new Configuration(new File(configDirectory, "MrCrayfishFurniture.cfg"));
 			String c = Configuration.CATEGORY_GENERAL;
 			debug = cfg.getBoolean("debug", c, debug, "Вывод отладочной информации в лог");
 			cfg.save();
