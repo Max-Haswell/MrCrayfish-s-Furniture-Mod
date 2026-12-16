@@ -347,6 +347,18 @@ public class MrCrayfishFurnitureMod
 		itemRecipeBook = new ItemRecipeBook().setUnlocalizedName("itemrecipebook").setTextureName("cfm:itemrecipebook").setMaxStackSize(1).setCreativeTab(tabFurniture);
 		itemCrayfish = new Item().setUnlocalizedName("itemcrayfish").setMaxStackSize(1).setTextureName("cfm:crayfish");
 		itemDollar = new Item().setUnlocalizedName("itemmoney").setMaxStackSize(1).setTextureName("cfm:money");
+
+		// Hide implementation-only block items from the creative inventory and NEI.
+		lampOn.setCreativeTab(null);
+		lampOff.setCreativeTab(null);
+		coffeeTableWood.setCreativeTab(null);
+		coffeeTableStone.setCreativeTab(null);
+		tableWood.setCreativeTab(null);
+		tableStone.setCreativeTab(null);
+		chairWood.setCreativeTab(null);
+		chairStone.setCreativeTab(null);
+		freezer.setCreativeTab(null);
+
 		GameRegistry.registerBlock(lampOn, lampOn.getUnlocalizedName().substring(5));
 		GameRegistry.registerBlock(lampOff, lampOff.getUnlocalizedName().substring(5));
 		GameRegistry.registerBlock(coffeeTableWood, coffeeTableWood.getUnlocalizedName().substring(5));
