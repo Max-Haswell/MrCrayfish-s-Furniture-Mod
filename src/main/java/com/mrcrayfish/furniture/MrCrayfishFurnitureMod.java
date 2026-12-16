@@ -208,8 +208,8 @@ public class MrCrayfishFurnitureMod
 		// TODO gamerforEA code end
 
 		FMLCommonHandler.instance().bus().register(new ConfigurationHandler());
-		lampOn = new BlockLampOn(GameRegistry.findBlock("minecraft", "glass").getMaterial()).setBlockName("lampon").setLightLevel(1.0F).setHardness(0.75F).setStepSound(Block.soundTypeCloth);
-		lampOff = new BlockLampOff(GameRegistry.findBlock("minecraft", "glass").getMaterial()).setBlockName("lampoff").setHardness(0.75F).setStepSound(Block.soundTypeCloth);
+		lampOn = new BlockLampOn(Material.rock).setBlockName("lampon").setLightLevel(1.0F).setHardness(0.75F).setStepSound(Block.soundTypeCloth);
+		lampOff = new BlockLampOff(Material.rock).setBlockName("lampoff").setHardness(0.75F).setStepSound(Block.soundTypeCloth);
 		coffeeTableWood = new BlockCoffeeTable(Material.wood).setBlockName("coffetablewood").setHardness(1.0F).setStepSound(Block.soundTypeWood);
 		coffeeTableStone = new BlockCoffeeTable(Material.rock).setBlockName("coffetablestone").setHardness(1.5F).setStepSound(Block.soundTypeStone);
 		tableWood = new BlockTable(Material.wood).setBlockName("tablewood").setHardness(1.0F).setStepSound(Block.soundTypeWood);
@@ -221,7 +221,7 @@ public class MrCrayfishFurnitureMod
 		cabinet = new BlockCabinet(Material.wood).setBlockName("cabinet").setHardness(1.0F).setStepSound(Block.soundTypeWood);
 		couch = new BlockCouch(Material.cloth).setBlockName("couch").setHardness(0.5F).setStepSound(Block.soundTypeCloth);
 		blinds = new BlockWindowDecoration(Material.wood).setBlockName("blindon").setHardness(0.5F).setStepSound(Block.soundTypeWood);
-		blindsClosed = new BlockWindowDecorationClosed(GameRegistry.findBlock("minecraft", "glass").getMaterial()).setBlockName("blindoff").setHardness(0.5F).setStepSound(Block.soundTypeWood);
+		blindsClosed = new BlockWindowDecorationClosed(Material.rock).setBlockName("blindoff").setHardness(0.5F).setStepSound(Block.soundTypeWood);
 		curtains = new BlockWindowDecoration(Material.cloth).setBlockName("curtainon").setHardness(0.5F).setStepSound(Block.soundTypeCloth);
 		curtainsClosed = new BlockWindowDecorationClosed(Material.cloth).setBlockName("curtainoff").setHardness(0.5F).setStepSound(Block.soundTypeCloth);
 		bedsideCabinet = new BlockBedsideCabinet(Material.wood).setBlockName("bedsidecabinet").setHardness(1.0F).setStepSound(Block.soundTypeWood);
@@ -240,8 +240,8 @@ public class MrCrayfishFurnitureMod
 		doorBell = new BlockDoorBell(Material.wood).setBlockName("doorbell").setStepSound(Block.soundTypeWood);
 		fireAlarmOff = new BlockFireAlarm(Material.rock, false).setHardness(0.5F).setBlockName("firealarmoff").setStepSound(Block.soundTypeStone);
 		fireAlarmOn = new BlockFireAlarm(Material.rock, true).setHardness(0.5F).setBlockName("firealarmon").setStepSound(Block.soundTypeStone);
-		ceilingLightOff = new BlockCeilingLight(GameRegistry.findBlock("minecraft", "glass").getMaterial(), false).setHardness(0.5F).setBlockName("ceilinglightoff").setStepSound(Block.soundTypeGlass);
-		ceilingLightOn = new BlockCeilingLight(GameRegistry.findBlock("minecraft", "glass").getMaterial(), true).setHardness(0.5F).setBlockName("ceilinglighton").setStepSound(Block.soundTypeGlass);
+		ceilingLightOff = new BlockCeilingLight(Material.rock, false).setHardness(0.5F).setBlockName("ceilinglightoff").setStepSound(Block.soundTypeGlass);
+		ceilingLightOn = new BlockCeilingLight(Material.rock, true).setHardness(0.5F).setBlockName("ceilinglighton").setStepSound(Block.soundTypeGlass);
 		stereo = new BlockStereo(Material.wood).setBlockName("stereo").setHardness(1.0F).setStepSound(Block.soundTypeWood);
 		toilet = new BlockToilet(Material.rock).setHardness(1.0F).setBlockName("toilet").setStepSound(Block.soundTypeStone);
 		basin = new BlockBasin(Material.rock).setHardness(1.0F).setBlockName("basin").setStepSound(Block.soundTypeStone);
@@ -258,10 +258,10 @@ public class MrCrayfishFurnitureMod
 		toaster = new BlockToaster(Material.wood).setBlockName("toaster").setStepSound(Block.soundTypeAnvil).setHardness(0.5F);
 		microwave = new BlockMicrowave(Material.wood).setBlockName("microwave").setStepSound(Block.soundTypeAnvil).setHardness(0.5F);
 		washingMachine = new BlockWashingMachine(Material.rock).setBlockName("washingmachine").setStepSound(Block.soundTypeAnvil).setHardness(0.5F);
-		cookieJar = new BlockCookieJar(GameRegistry.findBlock("minecraft", "glass").getMaterial()).setBlockName("cookiejar").setStepSound(Block.soundTypeGlass).setHardness(0.5F);
-		blender = new BlockBlender(GameRegistry.findBlock("minecraft", "glass").getMaterial()).setBlockName("blender").setStepSound(Block.soundTypeGlass).setHardness(0.5F);
-		cup = new BlockCup(GameRegistry.findBlock("minecraft", "glass").getMaterial()).setBlockName("cup").setStepSound(Block.soundTypeGlass).setHardness(0.1F);
-		plate = new BlockPlate(GameRegistry.findBlock("minecraft", "glass").getMaterial()).setBlockName("plate").setStepSound(Block.soundTypeGlass).setHardness(0.5F);
+		cookieJar = new BlockCookieJar(Material.rock).setBlockName("cookiejar").setStepSound(Block.soundTypeGlass).setHardness(0.5F);
+		blender = new BlockBlender(Material.rock).setBlockName("blender").setStepSound(Block.soundTypeGlass).setHardness(0.5F);
+		cup = new BlockCup(Material.rock).setBlockName("cup").setStepSound(Block.soundTypeGlass).setHardness(0.1F);
+		plate = new BlockPlate(Material.rock).setBlockName("plate").setStepSound(Block.soundTypeGlass).setHardness(0.5F);
 		counterDoored = new BlockCounter(Material.wood).setBlockName("counterdoored").setStepSound(Block.soundTypeWood).setHardness(0.5F);
 		counterSink = new BlockCounterSink(Material.wood).setBlockName("countersink").setStepSound(Block.soundTypeWood).setHardness(0.5F);
 		dishWasher = new BlockDishwasher(Material.rock).setBlockName("dishwasher").setStepSound(Block.soundTypeAnvil).setHardness(0.5F);
