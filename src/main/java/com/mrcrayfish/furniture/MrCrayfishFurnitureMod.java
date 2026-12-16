@@ -358,6 +358,30 @@ public class MrCrayfishFurnitureMod
 		chairWood.setCreativeTab(null);
 		chairStone.setCreativeTab(null);
 		freezer.setCreativeTab(null);
+		doorBell.setCreativeTab(null);
+		whiteFence.setCreativeTab(null);
+		stereo.setCreativeTab(null);
+		hedge.setCreativeTab(null);
+		fireAlarmOn.setCreativeTab(null);
+		printer.setCreativeTab(null);
+		electricFence.setCreativeTab(null);
+		curtainsClosed.setCreativeTab(null);
+		tree.setCreativeTab(null);
+		ceilingLightOn.setCreativeTab(null);
+		showerBottom.setCreativeTab(null);
+		blinds.setCreativeTab(null);
+		tap.setCreativeTab(null);
+		showerHeadOff.setCreativeTab(null);
+		TV.setCreativeTab(null);
+		fridge.setCreativeTab(null);
+		ceilingLightOff.setCreativeTab(null);
+		curtains.setCreativeTab(null);
+		showerTop.setCreativeTab(null);
+		bin.setCreativeTab(null);
+		mailBox.setCreativeTab(null);
+		present.setCreativeTab(null);
+		cabinet.setCreativeTab(null);
+		ovenOverhead.setCreativeTab(null);
 
 		GameRegistry.registerBlock(lampOn, lampOn.getUnlocalizedName().substring(5));
 		GameRegistry.registerBlock(lampOff, lampOff.getUnlocalizedName().substring(5));
@@ -619,6 +643,7 @@ public class MrCrayfishFurnitureMod
 	@EventHandler
 	public void loadComplete(FMLPostInitializationEvent event)
 	{
+		this.hideImplementationBlocksFromNEI(event);
 		RecipeRegistry.registerDefaultRecipes();
 		RecipeRegistry.registerConfigRecipes();
 		Recipes.addCommRecipesToLocal();
@@ -630,6 +655,33 @@ public class MrCrayfishFurnitureMod
 		FishRegistry.registerLoot(new ItemStack(itemBlender), 5);
 		FishRegistry.registerRare(new ItemStack(itemKnife), 2);
 		FishRegistry.registerRare(new ItemStack(itemCrayfish), 2);
+	}
+
+	private void hideImplementationBlocksFromNEI(FMLPostInitializationEvent event)
+	{
+		if (event.getSide() != Side.CLIENT || !Loader.isModLoaded("NotEnoughItems"))
+			return;
+
+		try
+		{
+			Method hideItem = Class.forName("codechicken.nei.api.API").getMethod("hideItem", ItemStack.class);
+			Block[] hiddenBlocks = {
+				lampOn, lampOff, coffeeTableWood, coffeeTableStone, tableWood, tableStone, chairWood, chairStone, freezer,
+				doorBell, whiteFence, stereo, hedge, fireAlarmOn, printer, electricFence, curtainsClosed, tree,
+				ceilingLightOn, showerBottom, blinds, tap, showerHeadOff, TV, fridge, ceilingLightOff, curtains,
+				showerTop, bin, mailBox, present, cabinet, ovenOverhead
+			};
+			for (Block block : hiddenBlocks)
+			{
+				Item blockItem = Item.getItemFromBlock(block);
+				if (blockItem != null)
+					hideItem.invoke(null, new ItemStack(blockItem));
+			}
+		}
+		catch (Exception exception)
+		{
+			ModUtils.LOGGER.warn("Не удалось скрыть служебные блоки из NEI", exception);
+		}
 	}
 
 	@EventHandler

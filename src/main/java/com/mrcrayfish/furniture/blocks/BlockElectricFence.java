@@ -122,15 +122,11 @@ public class BlockElectricFence extends Block {
             if(!((EntityPlayer)par5Entity).capabilities.isCreativeMode) {
                par5Entity.attackEntityFrom(this.electricFence, 6.0F);
                par1World.playSoundEffect((double)par2, (double)par3, (double)par4, "cfm:zap", 0.2F, 1.0F);
-               if (par5Entity.ticksExisted % 20 == 0)
-                  this.sparkle(par1World, par2, par3, par4);
                ((EntityPlayer)par5Entity).triggerAchievement(FurnitureAchievements.careful);
             }
          } else {
             par5Entity.attackEntityFrom(this.electricFence, 6.0F);
             par1World.playSoundEffect((double)par2, (double)par3, (double)par4, "cfm:zap", 0.2F, 1.0F);
-            if (par5Entity.ticksExisted % 20 == 0)
-                  this.sparkle(par1World, par2, par3, par4);
          }
       }
 
@@ -146,53 +142,10 @@ public class BlockElectricFence extends Block {
             if(!((EntityPlayer)par5Entity).capabilities.isCreativeMode) {
                par5Entity.attackEntityFrom(this.electricFence, 6.0F);
                par1World.playSoundEffect((double)par2, (double)par3, (double)par4, "cfm:zap", 0.2F, 1.0F);
-               if (par5Entity.ticksExisted % 20 == 0)
-                  this.sparkle(par1World, par2, par3, par4);
             }
          } else {
             par5Entity.attackEntityFrom(this.electricFence, 6.0F);
             par1World.playSoundEffect((double)par2, (double)par3, (double)par4, "cfm:zap", 0.2F, 1.0F);
-            if (par5Entity.ticksExisted % 20 == 0)
-                  this.sparkle(par1World, par2, par3, par4);
-         }
-      }
-
-   }
-
-   private void sparkle(World par1World, int par2, int par3, int par4) {
-      Random random = par1World.rand;
-      double d0 = 0.0625D;
-
-      for(int l = 0; l < 6; ++l) {
-         double d1 = (double)((float)par2 + random.nextFloat());
-         double d2 = (double)((float)par3 + random.nextFloat());
-         double d3 = (double)((float)par4 + random.nextFloat());
-         if(l == 0 && !par1World.getBlock(par2, par3 + 1, par4).isOpaqueCube()) {
-            d2 = (double)(par3 + 1) + d0;
-         }
-
-         if(l == 1 && !par1World.getBlock(par2, par3 - 1, par4).isOpaqueCube()) {
-            d2 = (double)(par3 + 0) - d0;
-         }
-
-         if(l == 2 && !par1World.getBlock(par2, par3, par4 + 1).isOpaqueCube()) {
-            d3 = (double)(par4 + 1) + d0;
-         }
-
-         if(l == 3 && !par1World.getBlock(par2, par3, par4 - 1).isOpaqueCube()) {
-            d3 = (double)(par4 + 0) - d0;
-         }
-
-         if(l == 4 && !par1World.getBlock(par2 + 1, par3, par4).isOpaqueCube()) {
-            d1 = (double)(par2 + 1) + d0;
-         }
-
-         if(l == 5 && !par1World.getBlock(par2 - 1, par3, par4).isOpaqueCube()) {
-            d1 = (double)(par2 + 0) - d0;
-         }
-
-         if(d1 < (double)par2 || d1 > (double)(par2 + 1) || d2 < 0.0D || d2 > (double)(par3 + 1) || d3 < (double)par4 || d3 > (double)(par4 + 1)) {
-            par1World.spawnParticle("reddust", d1, d2, d3, 0.0D, 0.0D, 0.0D);
          }
       }
 
