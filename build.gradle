@@ -86,4 +86,14 @@ task serverJar(type: Jar) {
 	}
 }
 
-build.dependsOn clientJar, serverJar
+// Custom distribution jars must be reobfuscated for production Minecraft runtimes.
+afterEvaluate {
+	def reobfTask = tasks.getByName('reobf')
+	reobfTask.reobf(tasks.getByName('clientJar')) { spec ->
+		spec.setClasspath(sourceSets.main.compileClasspath)
+	}
+	reobfTask.reobf(tasks.getByName('serverJar')) { spec ->
+		spec.setClasspath(sourceSets.main.compileClasspath)
+	}
+	build.dependsOn reobfTask
+}
