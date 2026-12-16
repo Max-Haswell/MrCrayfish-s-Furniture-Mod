@@ -26,6 +26,7 @@ import cpw.mods.fml.common.event.FMLInterModComms;
 import cpw.mods.fml.common.event.FMLInterModComms.IMCEvent;
 import cpw.mods.fml.common.event.FMLInterModComms.IMCMessage;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.EntityRegistry;
@@ -531,6 +532,7 @@ public class MrCrayfishFurnitureMod
 	@EventHandler
 	public void load(FMLInitializationEvent event)
 	{
+		UpdateChecker.setCurrentVersion(Loader.instance().getIndexedModList().get("cfm").getVersion());
 		proxy.registerRenders();
 		GameRegistry.registerTileEntity(TileEntityOven.class, "cfmOven");
 		GameRegistry.registerTileEntity(TileEntityFridge.class, "cfmFridge");
@@ -631,6 +633,7 @@ public class MrCrayfishFurnitureMod
 		FMLCommonHandler.instance().bus().register(new PlayerEvents());
 		if (event.getSide() == Side.CLIENT)
 		{
+			FMLCommonHandler.instance().bus().register(new ClientUpdateEvents());
 			this.keyHandler = new InputHandler();
 			FMLCommonHandler.instance().bus().register(this.keyHandler);
 		}
@@ -638,6 +641,13 @@ public class MrCrayfishFurnitureMod
 			FMLCommonHandler.instance().bus().register(new SyncEvent());
 
 		FMLInterModComms.sendMessage("Waila", "register", "com.mrcrayfish.furniture.util.WailaIconRegister.callbackRegister");
+	}
+
+	@EventHandler
+	public void serverStarted(FMLServerStartedEvent event)
+	{
+		if (FMLCommonHandler.instance().getSide() == Side.SERVER)
+			UpdateChecker.checkServerOnce();
 	}
 
 	@EventHandler
