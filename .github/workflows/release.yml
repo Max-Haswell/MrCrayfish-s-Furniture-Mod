@@ -30,19 +30,17 @@ jobs:
         run: |
           git fetch --tags --force
           LATEST_TAG="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)"
-          if [[ "$LATEST_TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-            MAJOR="${BASH_REMATCH[1]}"
-            MINOR="${BASH_REMATCH[2]}"
-            PATCH="${BASH_REMATCH[3]}"
-            CHANGE_COUNT="$(git rev-list --count "${LATEST_TAG}..${GITHUB_SHA}")"
-            if (( CHANGE_COUNT < 1 )); then CHANGE_COUNT=1; fi
-            MOD_VERSION="${MAJOR}.${MINOR}.$((PATCH + CHANGE_COUNT))"
+          if [[ "$LATEST_TAG" =~ ^v([0-9]+)$ ]]; then
+            MOD_VERSION="$((BASH_REMATCH[1] + 1))"
+          elif [[ "$LATEST_TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            # Legacy release fallback while migrating from semantic version tags.
+            MOD_VERSION="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.$((${BASH_REMATCH[3]} + 1))"
           else
-            MOD_VERSION="3.4.8"
+            MOD_VERSION="1"
           fi
           echo "Release version: ${MOD_VERSION}"
           echo "MOD_VERSION=${MOD_VERSION}" >> "$GITHUB_ENV"
-          sed -i -E "s/version = \"[0-9]+\\.[0-9]+\\.[0-9]+\"/version = \"${MOD_VERSION}\"/" src/main/java/com/mrcrayfish/furniture/MrCrayfishFurnitureMod.java
+          sed -i -E "s/version = \"[0-9]+(\\.[0-9]+){0,2}\"/version = \"${MOD_VERSION}\"/" src/main/java/com/mrcrayfish/furniture/MrCrayfishFurnitureMod.java
 
       - name: Build client and server distributions
         shell: bash
@@ -70,7 +68,7 @@ jobs:
             echo
             echo "| # | Описание изменения | Коммит |"
             echo "|---:|---|---|"
-            if [[ "$LATEST_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            if [[ "$LATEST_TAG" =~ ^v[0-9]+(\.[0-9]+){0,2}$ ]]; then
               CHANGE_NUMBER=0
               while IFS=$'\t' read -r hash subject; do
                 [[ -z "$hash" ]] && continue
