@@ -679,7 +679,9 @@ public class MrCrayfishFurnitureMod
 				lampOn, lampOff, coffeeTableWood, coffeeTableStone, tableWood, tableStone, chairWood, chairStone, freezer,
 				doorBell, whiteFence, stereo, hedge, fireAlarmOn, printer, electricFence, curtainsClosed, tree,
 				ceilingLightOn, showerBottom, blinds, tap, showerHeadOff, TV, fridge, ceilingLightOff, curtains,
-				showerTop, bin, mailBox, present, cabinet, ovenOverhead
+				showerTop, bin, mailBox, present, cabinet, ovenOverhead,
+				blindsClosed, bedsideCabinet, oven, birdBath, stonePath, computer, fireAlarmOff, toilet,
+				basin, wallCabinet, bath1, bath2, showerHeadOn, microwave
 			};
 			for (Block block : hiddenBlocks)
 			{
