@@ -177,9 +177,7 @@ public class BlockMailBox extends BlockContainer {
 
    public boolean removedByPlayer(World world, EntityPlayer player, int x, int y, int z, boolean willHarvest) {
       TileEntityMailBox tileEntityMailBox = (TileEntityMailBox)world.getTileEntity(x, y, z);
-      System.out.println("Calling on block desotroyed");
       if(tileEntityMailBox == null) {
-         System.out.println("Tile Entity is Null");
          return false;
       } else {
          int meta = world.getBlockMetadata(x, y, z);
