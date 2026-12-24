@@ -73,7 +73,7 @@ public class TileEntityMicrowave extends TileEntity implements ISidedInventory {
                this.timer = 0;
             }
 
-            if(this.timer == 0) {
+            if(this.timer == 0 && !super.worldObj.isRemote) {
                super.worldObj.playSoundEffect((double)super.xCoord, (double)super.yCoord, (double)super.zCoord, "cfm:microwave_running", 0.75F, 1.0F);
             }
 

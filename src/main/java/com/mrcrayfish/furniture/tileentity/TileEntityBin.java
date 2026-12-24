@@ -98,11 +98,15 @@ public class TileEntityBin extends TileEntity implements IInventory {
    }
 
    public void openInventory() {
-      super.worldObj.playSoundEffect((double)super.xCoord, (double)super.yCoord, (double)super.zCoord, "cfm:binopen", 0.75F, 1.0F);
+      if(!super.worldObj.isRemote) {
+         super.worldObj.playSoundEffect((double)super.xCoord, (double)super.yCoord, (double)super.zCoord, "cfm:binopen", 0.75F, 1.0F);
+      }
    }
 
    public void closeInventory() {
-      super.worldObj.playSoundEffect((double)super.xCoord, (double)super.yCoord, (double)super.zCoord, "cfm:binclose", 0.75F, 1.0F);
+      if(!super.worldObj.isRemote) {
+         super.worldObj.playSoundEffect((double)super.xCoord, (double)super.yCoord, (double)super.zCoord, "cfm:binclose", 0.75F, 1.0F);
+      }
    }
 
    public boolean isItemValidForSlot(int i, ItemStack itemstack) {
