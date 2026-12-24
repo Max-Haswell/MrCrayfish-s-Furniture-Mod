@@ -21,19 +21,17 @@ public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineB
 	private int x;
 	private int y;
 	private int z;
-	private boolean shouldClear;
 
 	public MessageMineBayBuy()
 	{
 	}
 
-	public MessageMineBayBuy(int itemNum, int x, int y, int z, boolean shouldClear)
+	public MessageMineBayBuy(int itemNum, int x, int y, int z)
 	{
 		this.itemNum = itemNum;
 		this.x = x;
 		this.y = y;
 		this.z = z;
-		this.shouldClear = shouldClear;
 	}
 
 	@Override
@@ -43,7 +41,6 @@ public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineB
 		this.x = buf.readInt();
 		this.y = buf.readInt();
 		this.z = buf.readInt();
-		this.shouldClear = buf.readBoolean();
 	}
 
 	@Override
@@ -53,7 +50,6 @@ public class MessageMineBayBuy implements IMessage, IMessageHandler<MessageMineB
 		buf.writeInt(this.x);
 		buf.writeInt(this.y);
 		buf.writeInt(this.z);
-		buf.writeBoolean(this.shouldClear);
 	}
 
 	@Override

@@ -125,13 +125,13 @@ public class GuiComputer extends GuiContainer {
                if(this.buySlot.isItemEqual(money) && ItemStack.areItemStackTagsEqual(this.buySlot, money)) {
                   int price = this.itemdata[this.itemNum].getPrice();
                   if(this.buySlot.stackSize == price) {
-                     PacketHandler.INSTANCE.sendToServer(new MessageMineBayBuy(this.recipeIndices[this.itemNum], this.tileEntityComputer.xCoord, this.tileEntityComputer.yCoord, this.tileEntityComputer.zCoord, true));
+                     PacketHandler.INSTANCE.sendToServer(new MessageMineBayBuy(this.recipeIndices[this.itemNum], this.tileEntityComputer.xCoord, this.tileEntityComputer.yCoord, this.tileEntityComputer.zCoord));
                   } else if(this.buySlot.stackSize > price && this.buySlot.stackSize > 1) {
-                     PacketHandler.INSTANCE.sendToServer(new MessageMineBayBuy(this.recipeIndices[this.itemNum], this.tileEntityComputer.xCoord, this.tileEntityComputer.yCoord, this.tileEntityComputer.zCoord, false));
+                     PacketHandler.INSTANCE.sendToServer(new MessageMineBayBuy(this.recipeIndices[this.itemNum], this.tileEntityComputer.xCoord, this.tileEntityComputer.yCoord, this.tileEntityComputer.zCoord));
                   }
 
                   if(this.buySlot.stackSize == 0 && price == 1) {
-                     PacketHandler.INSTANCE.sendToServer(new MessageMineBayBuy(this.recipeIndices[this.itemNum], this.tileEntityComputer.xCoord, this.tileEntityComputer.yCoord, this.tileEntityComputer.zCoord, true));
+                     PacketHandler.INSTANCE.sendToServer(new MessageMineBayBuy(this.recipeIndices[this.itemNum], this.tileEntityComputer.xCoord, this.tileEntityComputer.yCoord, this.tileEntityComputer.zCoord));
                   }
                }
             }
