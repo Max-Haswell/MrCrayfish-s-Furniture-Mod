@@ -231,7 +231,7 @@ public class TileEntityOven extends TileEntity implements ISidedInventory {
    }
 
    public boolean isStackValidForSlot(int par1, ItemStack par2ItemStack) {
-      return par1 == 2?false:(par1 == 1?isItemFuel(par2ItemStack):true);
+      return this.isItemValidForSlot(par1, par2ItemStack);
    }
 
    public int[] getAccessibleSlotsFromSide(int par1) {
@@ -247,7 +247,7 @@ public class TileEntityOven extends TileEntity implements ISidedInventory {
    }
 
    public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-      return i <= 8;
+      return i >= 0 && i < 9;
    }
 
    public String getInventoryName() {
