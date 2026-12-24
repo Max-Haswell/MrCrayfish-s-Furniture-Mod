@@ -5,6 +5,9 @@ import com.mrcrayfish.furniture.api.Recipes;
 import cpw.mods.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import net.minecraftforge.common.config.Configuration;
 
 public class ConfigurationHandler {
@@ -97,6 +100,15 @@ public class ConfigurationHandler {
 
    public static void init(File file) {
       if(config == null) {
+         File legacyFile = new File(file.getParentFile(), "cfm.cfg");
+         if(!file.exists() && legacyFile.isFile()) {
+            try {
+               Files.copy(legacyFile.toPath(), file.toPath(), StandardCopyOption.COPY_ATTRIBUTES);
+            } catch(IOException exception) {
+               // Keep using the old file if migration cannot create the new config.
+               file = legacyFile;
+            }
+         }
          config = new Configuration(file);
          loadConfig(false);
       }

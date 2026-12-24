@@ -525,7 +525,7 @@ public class MrCrayfishFurnitureMod
 		FurnitureAchievements.loadAchievements();
 		FurnitureAchievements.registerPage();
 		PacketHandler.init();
-		ConfigurationHandler.init(event.getSuggestedConfigurationFile());
+		ConfigurationHandler.init(new java.io.File(event.getSuggestedConfigurationFile().getParentFile(), "MrCrayfishFurniture.cfg"));
 	}
 
 	@EventHandler
