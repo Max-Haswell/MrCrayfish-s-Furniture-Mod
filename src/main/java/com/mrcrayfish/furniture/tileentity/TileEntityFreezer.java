@@ -227,8 +227,12 @@ public class TileEntityFreezer extends TileEntity implements ISidedInventory {
       return super.worldObj.getTileEntity(super.xCoord, super.yCoord, super.zCoord) != this?false:entityplayer.getDistanceSq((double)super.xCoord + 0.5D, (double)super.yCoord + 0.5D, (double)super.zCoord + 0.5D) <= 64.0D;
    }
 
-   public boolean isItemValidForSlot(int par1, ItemStack par2ItemStack) {
-      return par1 == 2?false:par1 != 1;
+   public boolean isItemValidForSlot(int slot, ItemStack stack) {
+      if (stack == null)
+         return false;
+      if (slot == 0)
+         return Recipes.getFreezerRecipeFromInput(stack) != null;
+      return slot == 1 && isItemFuel(stack);
    }
 
    public int[] getAccessibleSlotsFromSide(int par1) {
