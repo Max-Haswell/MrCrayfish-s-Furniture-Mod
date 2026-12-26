@@ -477,25 +477,33 @@ public class RecipeRegistryRemote extends RecipeAPI {
 
    public static ItemStack[] parseIngredients(Parser parser, String ingredients, int num) {
       ArrayList<ItemStack> list = new ArrayList();
-      String[] ingredientData = ingredients.split("/");
-      if(ingredientData.length == 0) {
+      String[] ingredientData = ingredients.split("/", -1);
+      if(ingredientData.length == 0 || ingredientData.length > 4) {
+         if(ConfigurationHandler.api_debug) {
+            RecipeUtil.printReport(parser, num, "ingredients", "Blender recipes must contain between one and four ingredients");
+         }
          return null;
       } else {
-         int length = ingredientData.length > 4?4:ingredientData.length;
-
-         for(int i = 0; i < length; ++i) {
-            String[] itemData = ingredientData[i].split(":");
-            String itemName = itemData[0] + ":" + itemData[1];
-            String itemAmount = "1";
-            String itemMetadata = "0";
-            if(itemData.length > 2) {
-               itemAmount = itemData[2];
-               if(itemData.length > 3) {
-                  itemMetadata = itemData[3];
+         for(int i = 0; i < ingredientData.length; ++i) {
+            String[] itemData = ingredientData[i].split(":", -1);
+            if(itemData.length < 2 || itemData.length > 4 || itemData[0].isEmpty() || itemData[1].isEmpty()) {
+               if(ConfigurationHandler.api_debug) {
+                  RecipeUtil.printReport(parser, num, "ingredients", "Ingredient " + (i + 1) + " must use namespace:item[:amount[:metadata]] format");
                }
+               return null;
             }
 
+            String itemName = itemData[0] + ":" + itemData[1];
+            String itemAmount = itemData.length > 2 ? itemData[2] : "1";
+            String itemMetadata = itemData.length > 3 ? itemData[3] : "0";
             Item item = (Item)Item.itemRegistry.getObject(itemName);
+            if(item == null) {
+               if(ConfigurationHandler.api_debug) {
+                  RecipeUtil.printReport(parser, num, "ingredients", "The ingredient item '" + itemName + "' does not exist");
+               }
+               return null;
+            }
+
             int i_amount = 1;
 
             try {
@@ -505,6 +513,12 @@ public class RecipeRegistryRemote extends RecipeAPI {
                   RecipeUtil.printReport(parser, num, "ingredients", "Could not parse the value \'" + itemAmount + "\' to an integer for ingredient number " + i);
                }
 
+               return null;
+            }
+            if(i_amount <= 0) {
+               if(ConfigurationHandler.api_debug) {
+                  RecipeUtil.printReport(parser, num, "ingredients", "Ingredient amounts must be greater than zero");
+               }
                return null;
             }
 
@@ -517,6 +531,12 @@ public class RecipeRegistryRemote extends RecipeAPI {
                   RecipeUtil.printReport(parser, num, "ingredients", "Could not parse the value \'" + itemMetadata + "\' to an integer for ingredient number " + i);
                }
 
+               return null;
+            }
+            if(i_metadata < 0) {
+               if(ConfigurationHandler.api_debug) {
+                  RecipeUtil.printReport(parser, num, "ingredients", "Ingredient metadata cannot be negative");
+               }
                return null;
             }
 
