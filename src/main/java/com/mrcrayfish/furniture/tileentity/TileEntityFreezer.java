@@ -5,7 +5,6 @@ import com.mrcrayfish.furniture.api.RecipeData;
 import com.mrcrayfish.furniture.api.Recipes;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -243,8 +242,8 @@ public class TileEntityFreezer extends TileEntity implements ISidedInventory {
       return this.isItemValidForSlot(par1, par2ItemStack);
    }
 
-   public boolean canExtractItem(int par1, ItemStack par2ItemStack, int par3) {
-      return par3 != 0 || par1 != 1 || par2ItemStack.getItem() == Items.bucket;
+   public boolean canExtractItem(int slot, ItemStack stack, int side) {
+      return slot == 2;
    }
 
    public String getInventoryName() {

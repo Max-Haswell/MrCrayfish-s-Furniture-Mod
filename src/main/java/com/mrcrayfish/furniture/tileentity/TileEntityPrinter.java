@@ -230,8 +230,8 @@ public class TileEntityPrinter extends TileEntity implements ISidedInventory {
       return this.isItemValidForSlot(par1, par2ItemStack);
    }
 
-   public boolean canExtractItem(int par1, ItemStack par2ItemStack, int par3) {
-      return par3 != 0 || par1 != 1 || par2ItemStack.getItem() == Items.bucket;
+   public boolean canExtractItem(int slot, ItemStack stack, int side) {
+      return slot == 2;
    }
 
    public String getInventoryName() {
