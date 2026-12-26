@@ -123,6 +123,10 @@ public class TileEntityFreezer extends TileEntity implements ISidedInventory {
    }
 
    public void updateEntity() {
+      if (super.worldObj.isRemote) {
+         return;
+      }
+
       boolean flag = this.freezerFreezeTime > 0;
       boolean flag1 = false;
       if(this.freezerFreezeTime > 0) {
