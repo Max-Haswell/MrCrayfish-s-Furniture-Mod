@@ -201,13 +201,22 @@ public class TileEntityFreezer extends TileEntity implements ISidedInventory {
          }
 
          if(this.freezerItemStacks[0].getItem().hasContainerItem()) {
-            this.freezerItemStacks[0] = new ItemStack(this.freezerItemStacks[0].getItem().getContainerItem());
+            ItemStack input = this.freezerItemStacks[0];
+            ItemStack container = new ItemStack(input.getItem().getContainerItem());
+            if(input.stackSize == 1) {
+               this.freezerItemStacks[0] = container;
+            } else {
+               --input.stackSize;
+               if(!super.worldObj.isRemote) {
+                  net.minecraft.entity.item.EntityItem entity = new net.minecraft.entity.item.EntityItem(super.worldObj, (double)super.xCoord + 0.5D, (double)super.yCoord + 0.6D, (double)super.zCoord + 0.5D, container);
+                  super.worldObj.spawnEntityInWorld(entity);
+               }
+            }
          } else {
             --this.freezerItemStacks[0].stackSize;
-         }
-
-         if(this.freezerItemStacks[0].stackSize <= 0) {
-            this.freezerItemStacks[0] = null;
+            if(this.freezerItemStacks[0].stackSize <= 0) {
+               this.freezerItemStacks[0] = null;
+            }
          }
       }
 

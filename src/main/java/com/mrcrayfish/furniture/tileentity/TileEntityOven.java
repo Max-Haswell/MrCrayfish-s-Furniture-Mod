@@ -206,13 +206,22 @@ public class TileEntityOven extends TileEntity implements ISidedInventory {
          }
 
          if(this.ovenItemStacks[itemNum].getItem().hasContainerItem()) {
-            this.ovenItemStacks[itemNum] = new ItemStack(this.ovenItemStacks[itemNum].getItem().getContainerItem());
+            ItemStack input = this.ovenItemStacks[itemNum];
+            ItemStack container = new ItemStack(input.getItem().getContainerItem());
+            if(input.stackSize == 1) {
+               this.ovenItemStacks[itemNum] = container;
+            } else {
+               --input.stackSize;
+               if(!super.worldObj.isRemote) {
+                  net.minecraft.entity.item.EntityItem entity = new net.minecraft.entity.item.EntityItem(super.worldObj, (double)super.xCoord + 0.5D, (double)super.yCoord + 0.6D, (double)super.zCoord + 0.5D, container);
+                  super.worldObj.spawnEntityInWorld(entity);
+               }
+            }
          } else {
             --this.ovenItemStacks[itemNum].stackSize;
-         }
-
-         if(this.ovenItemStacks[itemNum].stackSize <= 0) {
-            this.ovenItemStacks[itemNum] = null;
+            if(this.ovenItemStacks[itemNum].stackSize <= 0) {
+               this.ovenItemStacks[itemNum] = null;
+            }
          }
       }
 
