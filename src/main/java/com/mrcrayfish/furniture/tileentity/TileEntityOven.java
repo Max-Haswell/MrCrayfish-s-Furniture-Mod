@@ -161,34 +161,32 @@ public class TileEntityOven extends TileEntity implements ISidedInventory {
    }
 
    private int canSmelt() {
-      boolean hasItem = false;
-      int itemNum = -1;
+      for(int itemNum = 0; itemNum < 9; ++itemNum) {
+         ItemStack input = this.ovenItemStacks[itemNum];
+         if(input == null) {
+            continue;
+         }
 
-      for(int x = 0; x < 9; ++x) {
-         if(this.ovenItemStacks[x] != null) {
-            hasItem = true;
-            itemNum = x;
-            break;
+         RecipeData data = Recipes.getOvenRecipeFromInput(input);
+         if(data == null || data.getOutput() == null || data.getOutput().stackSize <= 0) {
+            continue;
+         }
+
+         ItemStack output = data.getOutput();
+         ItemStack existing = this.ovenItemStacks[itemNum + 9];
+         if(existing == null) {
+            if(output.stackSize <= this.getInventoryStackLimit() && output.stackSize <= output.getMaxStackSize()) {
+               return itemNum;
+            }
+            continue;
+         }
+
+         int maxStackSize = Math.min(this.getInventoryStackLimit(), Math.min(existing.getMaxStackSize(), output.getMaxStackSize()));
+         if(existing.isItemEqual(output) && ItemStack.areItemStackTagsEqual(existing, output) && existing.stackSize + output.stackSize <= maxStackSize) {
+            return itemNum;
          }
       }
-
-      if(!hasItem) {
-         return -1;
-      }
-
-      RecipeData data = Recipes.getOvenRecipeFromInput(this.ovenItemStacks[itemNum]);
-      if(data == null || data.getOutput() == null || data.getOutput().stackSize <= 0) {
-         return -1;
-      }
-
-      ItemStack output = data.getOutput();
-      ItemStack existing = this.ovenItemStacks[itemNum + 9];
-      if(existing == null) {
-         return output.stackSize <= this.getInventoryStackLimit() && output.stackSize <= output.getMaxStackSize() ? itemNum : -1;
-      }
-
-      int maxStackSize = Math.min(this.getInventoryStackLimit(), Math.min(existing.getMaxStackSize(), output.getMaxStackSize()));
-      return existing.isItemEqual(output) && ItemStack.areItemStackTagsEqual(existing, output) && existing.stackSize + output.stackSize <= maxStackSize ? itemNum : -1;
+      return -1;
    }
 
    public void cookItems() {
