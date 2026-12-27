@@ -60,7 +60,7 @@ public class BlockChoppingBoard extends BlockContainer {
 
    public void breakBlock(World par1World, int par2, int par3, int par4, Block par5, int par6) {
       TileEntityChoppingBoard var7 = (TileEntityChoppingBoard)par1World.getTileEntity(par2, par3, par4);
-      if(var7 != null) {
+      if(var7 != null && !par1World.isRemote) {
          ItemStack var9 = var7.getFood();
          if(var9 != null) {
             float var10 = this.random.nextFloat() * 0.8F + 0.1F;

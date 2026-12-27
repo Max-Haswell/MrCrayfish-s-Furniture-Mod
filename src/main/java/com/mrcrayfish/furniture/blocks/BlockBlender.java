@@ -59,7 +59,7 @@ public class BlockBlender extends BlockContainer {
 
    public void breakBlock(World par1World, int par2, int par3, int par4, Block par5, int par6) {
       TileEntityBlender var7 = (TileEntityBlender)par1World.getTileEntity(par2, par3, par4);
-      if(var7 != null) {
+      if(var7 != null && !par1World.isRemote) {
          for(int var8 = 0; var8 < 4; ++var8) {
             ItemStack var9 = var7.ingredients[var8];
             if(var9 != null) {

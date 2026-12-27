@@ -144,7 +144,7 @@ public class BlockMailBox extends BlockContainer {
    public void breakBlock(World par1World, int par2, int par3, int par4, Block par5, int par6) {
       TileEntityMailBox var7 = (TileEntityMailBox)par1World.getTileEntity(par2, par3, par4);
       if(var7 != null && !var7.locked) {
-         for(int var8 = 0; var8 < var7.getSizeInventory(); ++var8) {
+         for(int var8 = 0; !par1World.isRemote && var8 < var7.getSizeInventory(); ++var8) {
             ItemStack var9 = var7.getStackInSlot(var8);
             if(var9 != null) {
                float var10 = this.random.nextFloat() * 0.8F + 0.1F;
