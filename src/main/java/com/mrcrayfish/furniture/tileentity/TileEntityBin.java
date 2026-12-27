@@ -114,10 +114,16 @@ public class TileEntityBin extends TileEntity implements IInventory {
    }
 
    public void empty() {
+      boolean changed = false;
       for(int i = 0; i < this.binContents.length; ++i) {
-         this.binContents[i] = null;
+         if(this.binContents[i] != null) {
+            this.binContents[i] = null;
+            changed = true;
+         }
       }
-
+      if(changed) {
+         this.markDirty();
+      }
    }
 
    public String getInventoryName() {
