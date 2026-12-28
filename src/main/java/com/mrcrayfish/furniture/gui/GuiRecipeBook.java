@@ -219,20 +219,19 @@ public class GuiRecipeBook extends GuiScreen {
       this.buttonNextPage = new GuiRecipeBook.NextPageButton(1, i + 110, 160, true);
       this.buttonPreviousPage = new GuiRecipeBook.NextPageButton(2, i - 110, 160, false);
       this.link = new GuiButton(3, i + 50, 135, 60, 20, StatCollector.translateToLocal("gui.cfm.recipe.click_here"));
-      this.oven = new GuiButton(4, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.freezer = new GuiButton(5, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.minebay = new GuiButton(6, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.printer = new GuiButton(7, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.choppingboard = new GuiButton(8, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.toaster = new GuiButton(9, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.blender = new GuiButton(10, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.microwave = new GuiButton(11, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.dishwasher = new GuiButton(12, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
-      this.washingmachine = new GuiButton(13, i, 0, 20, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.oven = new GuiButton(4, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.freezer = new GuiButton(5, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.minebay = new GuiButton(6, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.printer = new GuiButton(7, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.choppingboard = new GuiButton(8, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.toaster = new GuiButton(9, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.blender = new GuiButton(10, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.microwave = new GuiButton(11, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.dishwasher = new GuiButton(12, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
+      this.washingmachine = new GuiButton(13, i, 0, 52, 20, StatCollector.translateToLocal("gui.cfm.recipe.go"));
       this.contents = new GuiButton(14, i - 60, 152, 50, 20, StatCollector.translateToLocal("gui.cfm.recipe.contents"));
       super.buttonList.add(this.buttonNextPage);
       super.buttonList.add(this.buttonPreviousPage);
-      super.buttonList.add(this.link);
       super.buttonList.add(this.oven);
       super.buttonList.add(this.freezer);
       super.buttonList.add(this.minebay);
@@ -421,8 +420,8 @@ public class GuiRecipeBook extends GuiScreen {
       super.fontRendererObj.drawString(StatCollector.translateToLocal("gui.cfm.recipe.about.line3"), center + 18, 60, -16731470);
       super.fontRendererObj.drawString(StatCollector.translateToLocal("gui.cfm.recipe.about.line4"), center + 18, 70, -16731470);
       super.fontRendererObj.drawString(StatCollector.translateToLocal("gui.cfm.recipe.about.line5"), center + 18, 80, -16731470);
-      super.fontRendererObj.drawString(StatCollector.translateToLocal("gui.cfm.recipe.about.line6"), center + 18, 110, 0);
-      super.fontRendererObj.drawString(StatCollector.translateToLocal("gui.cfm.recipe.about.line7"), center + 18, 120, 0);
+      super.fontRendererObj.drawString(StatCollector.translateToLocal("gui.cfm.recipe.about.line6"), center + 18, 90, 0);
+      super.fontRendererObj.drawString(StatCollector.translateToLocal("gui.cfm.recipe.about.line7"), center + 18, 100, 0);
    }
 
    public void drawContents() {
