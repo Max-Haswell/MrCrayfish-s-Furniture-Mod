@@ -40,7 +40,8 @@ public abstract class ContainerItem extends Container
 	{
 		if (player == null || player.inventory != this.playerInventory || this.currentItem < 0 || this.currentItem >= 9)
 			return false;
-		return this.currentItemStack != null && this.playerInventory.currentItem == this.currentItem && this.playerInventory.getStackInSlot(this.currentItem) == this.currentItemStack && this.isValidItem(this.currentItemStack);
+		ItemStack currentStack = this.playerInventory.getStackInSlot(this.currentItem);
+		return this.currentItemStack != null && currentStack != null && this.playerInventory.currentItem == this.currentItem && currentStack.getItem() == this.currentItemStack.getItem() && this.isValidItem(currentStack);
 	}
 
 	@Override
