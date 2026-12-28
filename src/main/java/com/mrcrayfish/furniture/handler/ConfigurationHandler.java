@@ -193,7 +193,8 @@ public class ConfigurationHandler {
       dish_26 = config.getBoolean("dishwasher-26", "recipe-settings", dish_26, "Diamond Sword");
       micr_1 = config.getBoolean("microwave-1", "recipe-settings", micr_1, "Beef -> Cooked Beef");
       micr_2 = config.getBoolean("microwave-2", "recipe-settings", micr_2, "Potato -> Baked Potato");
-      toast_1 = config.getBoolean("toast-2", "recipe-settings", toast_1, "Bread Slice -> Toast");
+      boolean legacyToastEnabled = config.hasKey("recipe-settings", "toast-2") ? config.getBoolean("toast-2", "recipe-settings", toast_1, "Legacy toaster recipe setting") : toast_1;
+      toast_1 = config.getBoolean("toast-1", "recipe-settings", legacyToastEnabled, "Bread Slice -> Toast");
       wash_1 = config.getBoolean("washing-machine-1", "recipe-settings", wash_1, "Leather Helmet");
       wash_2 = config.getBoolean("washing-machine-2", "recipe-settings", wash_2, "Leather Chestplate");
       wash_3 = config.getBoolean("washing-machine-3", "recipe-settings", wash_3, "Leather Leggings");
