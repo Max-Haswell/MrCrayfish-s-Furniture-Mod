@@ -25,7 +25,7 @@ public class GuiMailBox extends GuiContainer {
    @Override
    public void initGui() {
       super.initGui();
-      this.sendButton = new GuiButton(0, this.guiLeft + (this.xSize - 100) / 2, this.guiTop + 59, 100, 18, StatCollector.translateToLocal("gui.cfm.mailbox.send"));
+      this.sendButton = new GuiButton(0, this.guiLeft + (this.xSize - 100) / 2, this.guiTop + 55, 100, 16, StatCollector.translateToLocal("gui.cfm.mailbox.send"));
       this.sendButton.enabled = this.hasFilledParcel();
       this.buttonList.add(this.sendButton);
    }

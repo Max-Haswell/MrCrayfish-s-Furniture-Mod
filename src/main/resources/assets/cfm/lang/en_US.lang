@@ -155,6 +155,7 @@ message.cfm.mailbox.delivery_sent=Parcel queued for delivery. It will arrive whe
 message.cfm.tap.no_water_source=You need a water source under the block the tap is on to use it.
 message.cfm.mailbox.unlock_to_break=You need to unlock the mailbox to break it. Crouch and right-click with your bare hand to unlock it.
 item.itemdrink.name=Drink
+item.itemcrayfish.name=Crayfish
 message.cfm.basin.no_water_source=You need a water source under the block the basin is on to fill it. Alternatively, use a water bucket.
 message.cfm.computer.in_use=Someone is using the computer.
 gui.cfm.machine.start=Start

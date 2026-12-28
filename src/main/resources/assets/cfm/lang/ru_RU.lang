@@ -211,6 +211,7 @@ message.cfm.mailbox.delivery_sent=Посылка поставлена в оче�
 message.cfm.tap.no_water_source=Чтобы воспользоваться краном, под блоком, на котором он установлен, должен быть источник воды.
 message.cfm.mailbox.unlock_to_break=Чтобы сломать почтовый ящик, сначала разблокируйте его. Присядьте и нажмите ПКМ по ящику пустой рукой.
 item.itemdrink.name=Напиток
+item.itemcrayfish.name=Речной рак
 message.cfm.basin.no_water_source=Чтобы наполнить раковину, под блоком, на котором она установлена, должен быть источник воды. Также можно использовать ведро с водой.
 message.cfm.computer.in_use=Кто-то уже пользуется компьютером.
 gui.cfm.machine.start=Пуск
