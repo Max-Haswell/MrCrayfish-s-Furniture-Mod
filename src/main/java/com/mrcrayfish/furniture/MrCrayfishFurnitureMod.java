@@ -626,6 +626,7 @@ public class MrCrayfishFurnitureMod
 		GameRegistry.addRecipe(new ItemStack(itemChoppingBoard), "LLL", "SSS", "LLL", 'L', new ItemStack(Blocks.log, 1, 0), 'S', new ItemStack(Blocks.wooden_slab, 1, 0));
 		GameRegistry.addRecipe(new ItemStack(itemKnife), "I ", " S", 'I', Blocks.stone, 'S', Items.stick);
 		GameRegistry.addRecipe(new ItemStack(itemCup), "G G", "G G", "GGG", 'G', Blocks.glass_pane);
+		GameRegistry.addRecipe(new ItemStack(itemRecipeBook), " P ", " B ", " P ", 'P', Items.paper, 'B', Items.book);
 		GameRegistry.addSmelting(itemFlesh, new ItemStack(itemCookedFlesh), 0.05F);
 		FMLCommonHandler.instance().bus().register(new CraftingHandler());
 		FMLCommonHandler.instance().bus().register(new PlayerEvents());
@@ -681,7 +682,7 @@ public class MrCrayfishFurnitureMod
 				if (blockItem != null)
 					hideItem.invoke(null, new ItemStack(blockItem));
 			}
-			Item[] hiddenItems = { itemDollar, itemEnvelopeSigned, itemPackageSigned };
+			Item[] hiddenItems = { itemDollar, itemEnvelopeSigned, itemPackageSigned, itemDrink };
 			for (Item item : hiddenItems)
 				if (item != null)
 					hideItem.invoke(null, new ItemStack(item));
