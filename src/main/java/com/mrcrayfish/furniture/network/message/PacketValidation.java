@@ -4,13 +4,13 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
-final class PacketValidation
+public final class PacketValidation
 {
 	private PacketValidation()
 	{
 	}
 
-	static TileEntity getNearbyTile(EntityPlayerMP player, int x, int y, int z)
+	public static TileEntity getNearbyTile(EntityPlayerMP player, int x, int y, int z)
 	{
 		if (player == null || player.worldObj == null || y < 0 || y >= 256)
 			return null;

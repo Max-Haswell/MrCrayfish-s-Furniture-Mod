@@ -213,6 +213,9 @@ public class BlockMailBox extends BlockContainer {
          }
 
          tileEntityMailBox.tryAndUpdateName(par5EntityPlayer);
+         if (tileEntityMailBox.ownerUUID != null)
+            com.mrcrayfish.furniture.tileentity.MailboxSavedData.get(par1World).register(tileEntityMailBox.ownerUUID, tileEntityMailBox.ownerName);
+         tileEntityMailBox.receivePending(par5EntityPlayer);
          if(!par5EntityPlayer.isSneaking()) {
             if(tileEntityMailBox.canOpen(tileEntityMailBox, par5EntityPlayer) && tileEntityMailBox.locked) {
                par5EntityPlayer.openGui(MrCrayfishFurnitureMod.instance, 0, par1World, par2, par3, par4);

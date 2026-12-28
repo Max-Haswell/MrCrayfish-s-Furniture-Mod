@@ -24,6 +24,8 @@ public class TileEntityMailBox extends TileEntity implements IInventory {
    public void setOwner(EntityPlayer player) {
       this.ownerUUID = player.getUniqueID();
       this.ownerName = player.getCommandSenderName();
+      if (super.worldObj != null && !super.worldObj.isRemote)
+         MailboxSavedData.get(super.worldObj).register(this.ownerUUID, this.ownerName);
       this.markChanged();
    }
 
@@ -42,6 +44,8 @@ public class TileEntityMailBox extends TileEntity implements IInventory {
    public void tryAndUpdateName(EntityPlayer player) {
       if(player != null && this.ownerUUID != null && this.ownerUUID.equals(player.getUniqueID()) && !this.ownerName.equalsIgnoreCase(player.getCommandSenderName())) {
          this.ownerName = player.getCommandSenderName();
+         if (super.worldObj != null && !super.worldObj.isRemote)
+            MailboxSavedData.get(super.worldObj).register(this.ownerUUID, this.ownerName);
          this.markChanged();
       }
 
@@ -182,6 +186,35 @@ public class TileEntityMailBox extends TileEntity implements IInventory {
 
    public boolean canOpen(TileEntityMailBox mailBox, EntityPlayer player) {
       return mailBox != null && player != null && mailBox.ownerUUID != null && mailBox.ownerUUID.equals(player.getUniqueID());
+   }
+
+   public void receivePending(EntityPlayer player) {
+      if (super.worldObj == null || super.worldObj.isRemote || player == null || this.ownerUUID == null || !this.ownerUUID.equals(player.getUniqueID()))
+         return;
+      MailboxSavedData data = MailboxSavedData.get(super.worldObj);
+      int freeSlots = 0;
+      for (ItemStack stack : this.mailBoxContents)
+         if (stack == null)
+            freeSlots++;
+      java.util.List<ItemStack> queued = data.getPending(this.ownerUUID, freeSlots);
+      int delivered = 0;
+      for (ItemStack stack : queued)
+      {
+         for (int slot = 0; slot < this.mailBoxContents.length; slot++)
+         {
+            if (this.mailBoxContents[slot] == null)
+            {
+               this.mailBoxContents[slot] = stack;
+               delivered++;
+               break;
+            }
+         }
+      }
+      if (delivered > 0)
+      {
+         data.acknowledgeDelivered(this.ownerUUID, delivered);
+         this.markChanged();
+      }
    }
 
    public void addMail(ItemStack itemStack) {

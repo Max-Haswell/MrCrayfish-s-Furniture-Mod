@@ -671,7 +671,9 @@ public class MrCrayfishFurnitureMod
 				ceilingLightOn, showerBottom, blinds, tap, showerHeadOff, TV, fridge, ceilingLightOff, curtains,
 				showerTop, bin, mailBox, present, cabinet, ovenOverhead,
 				blindsClosed, bedsideCabinet, oven, birdBath, stonePath, computer, fireAlarmOff, toilet,
-				basin, wallCabinet, bath1, bath2, showerHeadOn, microwave
+				basin, wallCabinet, bath1, bath2, showerHeadOn, microwave,
+				couch, toaster, washingMachine, cookieJar, blender, plate, cup, counterDoored, counterSink,
+				dishWasher, kitchenCabinet, choppingBoard, barStool, hey, nyan, pattern, yellowGlow, whiteGlass
 			};
 			for (Block block : hiddenBlocks)
 			{
@@ -679,6 +681,10 @@ public class MrCrayfishFurnitureMod
 				if (blockItem != null)
 					hideItem.invoke(null, new ItemStack(blockItem));
 			}
+			Item[] hiddenItems = { itemDollar, itemEnvelopeSigned, itemPackageSigned };
+			for (Item item : hiddenItems)
+				if (item != null)
+					hideItem.invoke(null, new ItemStack(item));
 		}
 		catch (Exception exception)
 		{
