@@ -72,17 +72,21 @@ public class BlockBasin extends BlockContainer {
             if(currentItem != null) {
                if(currentItem.getItem() == Items.bucket) {
                   if(tileEntityBasin.hasWater()) {
+                     boolean collected = true;
                      if(!par5EntityPlayer.capabilities.isCreativeMode) {
                         if(currentItem.stackSize > 1) {
-                           if(par5EntityPlayer.inventory.addItemStackToInventory(new ItemStack(Items.water_bucket))) {
-                              --par5EntityPlayer.getHeldItem().stackSize;
+                           collected = par5EntityPlayer.inventory.addItemStackToInventory(new ItemStack(Items.water_bucket));
+                           if(collected) {
+                              --currentItem.stackSize;
                            }
                         } else {
                            par5EntityPlayer.setCurrentItemOrArmor(0, new ItemStack(Items.water_bucket));
                         }
                      }
 
-                     tileEntityBasin.empty();
+                     if(collected) {
+                        tileEntityBasin.empty();
+                     }
                   }
                } else if(currentItem.getItem() == Items.water_bucket) {
                   if(!tileEntityBasin.hasWater()) {
@@ -94,17 +98,21 @@ public class BlockBasin extends BlockContainer {
                   }
                } else if(currentItem.getItem() == Items.glass_bottle) {
                   if(tileEntityBasin.hasWater()) {
+                     boolean collected = true;
                      if(!par5EntityPlayer.capabilities.isCreativeMode) {
                         if(currentItem.stackSize > 1) {
-                           if(par5EntityPlayer.inventory.addItemStackToInventory(new ItemStack(Items.potionitem, 1, 0))) {
-                              --par5EntityPlayer.getHeldItem().stackSize;
+                           collected = par5EntityPlayer.inventory.addItemStackToInventory(new ItemStack(Items.potionitem, 1, 0));
+                           if(collected) {
+                              --currentItem.stackSize;
                            }
                         } else {
                            par5EntityPlayer.setCurrentItemOrArmor(0, new ItemStack(Items.potionitem, 1, 0));
                         }
                      }
 
-                     tileEntityBasin.empty();
+                     if(collected) {
+                        tileEntityBasin.empty();
+                     }
                   }
                } else if(currentItem.getItem() == Items.potionitem && currentItem.getItemDamage() == 0) {
                   if(!tileEntityBasin.hasWater()) {
