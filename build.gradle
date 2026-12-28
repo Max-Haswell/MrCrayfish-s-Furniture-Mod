@@ -46,6 +46,13 @@ apply plugin: 'forge'
 ext.modVersion = project.hasProperty('modVersion') ? project.property('modVersion').toString() : '3.4.8'
 version = "v${modVersion}"
 group = "cfm"
+
+processResources {
+	inputs.property "modVersion", project.ext.modVersion
+	filesMatching('mcmod.info') {
+		expand modVersion: project.ext.modVersion
+	}
+}
 archivesBaseName = "MrCrayfish.Furniture.Mod"
 
 sourceCompatibility = 1.8

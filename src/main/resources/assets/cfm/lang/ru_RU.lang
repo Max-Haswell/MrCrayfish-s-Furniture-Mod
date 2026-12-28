@@ -180,3 +180,4 @@ message.cfm.welcome.download=Спасибо за установку мода MrC
 message.cfm.welcome.wiki=Загляните на вики мода: http://mrcrayfishs-furniture-mod.wikia.com/
 message.cfm.mailbox.belongs=Этот почтовый ящик принадлежит %s
 message.cfm.mailbox.claim_hint=Нажмите ПКМ по почтовому ящику, чтобы стать его владельцем.
+message.cfm.mailbox.owner_set=Владелец почтового ящика: %s

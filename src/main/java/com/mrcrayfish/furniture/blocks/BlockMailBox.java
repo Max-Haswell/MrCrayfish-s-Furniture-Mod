@@ -207,7 +207,7 @@ public class BlockMailBox extends BlockContainer {
          TileEntityMailBox tileEntityMailBox = (TileEntityMailBox)tile_entity;
          if(tileEntityMailBox.ownerName.isEmpty()) {
             tileEntityMailBox.setOwner(par5EntityPlayer);
-            par5EntityPlayer.addChatComponentMessage(new ChatComponentText("Successfully set the owner of the mail box to " + EnumChatFormatting.YELLOW + par5EntityPlayer.getDisplayName()));
+            par5EntityPlayer.addChatComponentMessage(new ChatComponentTranslation("message.cfm.mailbox.owner_set", par5EntityPlayer.getCommandSenderName()));
             par1World.markBlockForUpdate(par2, par3, par4);
             return true;
          }

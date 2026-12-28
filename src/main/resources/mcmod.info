@@ -1,0 +1,14 @@
+[
+  {
+    "modid": "cfm",
+    "name": "MrCrayfish's Furniture Mod",
+    "description": "Furniture Mod for Minecraft 1.7.10.",
+    "version": "${modVersion}",
+    "mcversion": "1.7.10",
+    "url": "https://github.com/Max-Haswell/MrCrayfish-s-Furniture-Mod",
+    "authorList": ["Max_Haswell"],
+    "credits": "Original author: MrCrayfish (MrCrayfish)",
+    "logoFile": "/assets/cfm/logo/FurnitureBanner.png",
+    "dependencies": ["required-after:EventHelper@[1.13.8,)"]
+  }
+]

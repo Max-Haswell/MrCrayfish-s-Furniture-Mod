@@ -123,3 +123,4 @@ message.cfm.welcome.download=Thank you for downloading MrCrayfish's Furniture Mo
 message.cfm.welcome.wiki=Make sure you check out the wiki! http://mrcrayfishs-furniture-mod.wikia.com/
 message.cfm.mailbox.belongs=This mail box belongs to %s
 message.cfm.mailbox.claim_hint=Right-click the mailbox to claim ownership.
+message.cfm.mailbox.owner_set=Successfully set the owner of the mailbox to %s
