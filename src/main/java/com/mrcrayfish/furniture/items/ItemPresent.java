@@ -43,7 +43,7 @@ public class ItemPresent extends Item implements IMail
 		if (stack == null || !stack.hasTagCompound() || !stack.getTagCompound().hasKey("Author", 8))
 		{
 			if (world.isRemote)
-				player.addChatMessage(new ChatComponentText("You need to sign it before you can place it"));
+				player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("message.cfm.present.sign_first"));
 			return true;
 		}
 
@@ -52,7 +52,7 @@ public class ItemPresent extends Item implements IMail
 		if (itemList.tagCount() == 0)
 		{
 			if (world.isRemote)
-				player.addChatMessage(new ChatComponentText("This present is empty and cannot be placed."));
+				player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("message.cfm.present.empty_place"));
 			return true;
 		}
 
@@ -88,7 +88,7 @@ public class ItemPresent extends Item implements IMail
 			if (nbt == null || !nbt.hasKey("Author", 8))
 				par3EntityPlayer.openGui(MrCrayfishFurnitureMod.instance, 9, par2World, 0, 0, 0);
 			else if (nbt.getString("Author").isEmpty())
-				par3EntityPlayer.addChatMessage(new ChatComponentText("You cannot unwrap the present once signed"));
+				par3EntityPlayer.addChatMessage(new net.minecraft.util.ChatComponentTranslation("message.cfm.present.signed_cannot_unwrap"));
 		}
 
 		return par1ItemStack;
