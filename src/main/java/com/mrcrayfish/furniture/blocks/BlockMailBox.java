@@ -23,6 +23,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
@@ -216,7 +217,7 @@ public class BlockMailBox extends BlockContainer {
             if(tileEntityMailBox.canOpen(tileEntityMailBox, par5EntityPlayer) && tileEntityMailBox.locked) {
                par5EntityPlayer.openGui(MrCrayfishFurnitureMod.instance, 0, par1World, par2, par3, par4);
             } else if(!par1World.isRemote && tileEntityMailBox.locked) {
-               par5EntityPlayer.addChatComponentMessage(new ChatComponentText("This mail box belongs to " + EnumChatFormatting.YELLOW + tileEntityMailBox.ownerName));
+               par5EntityPlayer.addChatComponentMessage(new ChatComponentTranslation("message.cfm.mailbox.belongs", tileEntityMailBox.ownerName));
             } else if(!tileEntityMailBox.locked) {
                par5EntityPlayer.openGui(MrCrayfishFurnitureMod.instance, 0, par1World, par2, par3, par4);
             }
