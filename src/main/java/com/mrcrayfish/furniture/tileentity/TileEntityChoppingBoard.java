@@ -3,6 +3,7 @@ package com.mrcrayfish.furniture.tileentity;
 import com.mrcrayfish.furniture.api.RecipeAPI;
 import com.mrcrayfish.furniture.api.RecipeData;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -30,7 +31,7 @@ public class TileEntityChoppingBoard extends TileEntity {
       return this.food;
    }
 
-   public void chopFood(ItemStack knife) {
+   public void chopFood(ItemStack knife, EntityPlayer player) {
       if(this.food != null) {
          RecipeData data = RecipeAPI.getChoppingBoardRecipeFromInput(this.food);
          if(data != null && data.getOutput() != null && data.getOutput().stackSize > 0) {
@@ -41,7 +42,7 @@ public class TileEntityChoppingBoard extends TileEntity {
             }
 
             this.setFood((ItemStack)null);
-            knife.setItemDamage(knife.getItemDamage() + 1);
+            knife.damageItem(1, player);
          }
       }
 

@@ -105,7 +105,7 @@ public class BlockChoppingBoard extends BlockContainer {
             }
 
             if(currentItem.getItem() == MrCrayfishFurnitureMod.itemKnife && tileEntityChoppingBoard.getFood() != null) {
-               tileEntityChoppingBoard.chopFood(currentItem);
+               tileEntityChoppingBoard.chopFood(currentItem, par5EntityPlayer);
                return true;
             }
          }
