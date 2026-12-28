@@ -87,7 +87,7 @@ public class ItemPresent extends Item implements IMail
 			NBTTagCompound nbt = par1ItemStack.getTagCompound();
 			if (nbt == null || !nbt.hasKey("Author", 8))
 				par3EntityPlayer.openGui(MrCrayfishFurnitureMod.instance, 9, par2World, 0, 0, 0);
-			else if (nbt.getString("Author").isEmpty())
+			else
 				par3EntityPlayer.addChatMessage(new net.minecraft.util.ChatComponentTranslation("message.cfm.present.signed_cannot_unwrap"));
 		}
 
