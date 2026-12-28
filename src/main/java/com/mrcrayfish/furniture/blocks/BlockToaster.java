@@ -97,7 +97,14 @@ public class BlockToaster extends BlockContainer {
       TileEntity tileEntity = par1World.getTileEntity(par2, par3, par4);
       if(tileEntity instanceof TileEntityToaster) {
          TileEntityToaster tileEntityToaster = (TileEntityToaster)tileEntity;
-         if(currentItem != null && !tileEntityToaster.isToasting()) {
+         if(par5EntityPlayer.isSneaking()) {
+            if(!tileEntityToaster.isToasting()) {
+               tileEntityToaster.startToasting();
+               if(!par1World.isRemote) {
+                  par1World.playSoundEffect((double)par2, (double)par3, (double)par4, "cfm:toaster_down", 0.75F, 1.0F);
+               }
+            }
+         } else if(currentItem != null && !tileEntityToaster.isToasting()) {
             RecipeData data = RecipeAPI.getToasterRecipeFromInput(currentItem);
             if(data != null && data.getOutput() != null && data.getOutput().stackSize > 0 && tileEntityToaster.hasEmptySlot()) {
                ItemStack slice = currentItem.copy();
@@ -106,13 +113,6 @@ public class BlockToaster extends BlockContainer {
                par1World.markBlockForUpdate(par2, par3, par4);
                --currentItem.stackSize;
                return true;
-            }
-         } else if(par5EntityPlayer.isSneaking()) {
-            if(!tileEntityToaster.isToasting()) {
-               tileEntityToaster.startToasting();
-               if(!par1World.isRemote) {
-                  par1World.playSoundEffect((double)par2, (double)par3, (double)par4, "cfm:toaster_down", 0.75F, 1.0F);
-               }
             }
          } else if(!tileEntityToaster.isToasting()) {
             tileEntityToaster.removeSlice();
