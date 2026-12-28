@@ -227,7 +227,7 @@ public class BlockMailBox extends BlockContainer {
          } else if(tileEntityMailBox.canOpen(tileEntityMailBox, par5EntityPlayer)) {
             if(tileEntityMailBox.locked) {
                tileEntityMailBox.setLocked(false);
-               par5EntityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.GREEN + "Mailbox unlocked."));
+               par5EntityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.GREEN + net.minecraft.util.StatCollector.translateToLocal("message.cfm.mailbox.unlocked")));
             } else if(!tileEntityMailBox.locked) {
                tileEntityMailBox.setLocked(true);
                par5EntityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.GREEN + "Mailbox locked."));
