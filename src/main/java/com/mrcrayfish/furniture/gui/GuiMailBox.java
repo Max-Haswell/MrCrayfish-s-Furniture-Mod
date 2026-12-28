@@ -19,14 +19,16 @@ public class GuiMailBox extends GuiContainer {
 
    public GuiMailBox(InventoryPlayer inventoryplayer, TileEntityMailBox tileEntityMailBox) {
       super(new ContainerMailBox(inventoryplayer, tileEntityMailBox));
+      super.xSize = 176;
+      super.ySize = 184;
       this.mailbox = tileEntityMailBox;
    }
 
    @Override
    public void initGui() {
       super.initGui();
-      this.sendButton = new GuiButton(0, this.guiLeft + (this.xSize - 100) / 2, this.guiTop + 55, 100, 16, StatCollector.translateToLocal("gui.cfm.mailbox.send"));
-      this.sendButton.enabled = this.hasFilledParcel();
+      this.sendButton = new GuiButton(0, this.guiLeft + (this.xSize - 100) / 2, this.guiTop + 63, 100, 18, StatCollector.translateToLocal("gui.cfm.mailbox.send"));
+      this.sendButton.enabled = true;
       this.buttonList.add(this.sendButton);
    }
 
@@ -34,7 +36,7 @@ public class GuiMailBox extends GuiContainer {
    public void updateScreen() {
       super.updateScreen();
       if (this.sendButton != null)
-         this.sendButton.enabled = this.hasFilledParcel();
+         this.sendButton.enabled = true;
    }
 
    private boolean hasFilledParcel() {
@@ -51,7 +53,7 @@ public class GuiMailBox extends GuiContainer {
 
    @Override
    protected void actionPerformed(GuiButton button) {
-      if (button.id == 0 && button.enabled && this.hasFilledParcel())
+      if (button.id == 0 && button.enabled)
          this.mc.displayGuiScreen(new GuiMailboxRecipients(this.mailbox.xCoord, this.mailbox.yCoord, this.mailbox.zCoord));
    }
 

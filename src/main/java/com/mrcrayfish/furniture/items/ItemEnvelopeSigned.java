@@ -19,6 +19,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 
@@ -72,6 +73,11 @@ public class ItemEnvelopeSigned extends Item implements IMail {
 
    public ItemStack onItemRightClick(ItemStack par1ItemStack, World par2World, EntityPlayer par3EntityPlayer) {
       if(!par2World.isRemote && this == MrCrayfishFurnitureMod.itemEnvelopeSigned) {
+         if (par1ItemStack.hasTagCompound() && par1ItemStack.getTagCompound().hasKey("Envelope", 10)) {
+            String message = par1ItemStack.getTagCompound().getCompoundTag("Envelope").getString("Message");
+            if (message != null && !message.trim().isEmpty())
+               par3EntityPlayer.addChatMessage(new ChatComponentTranslation("message.cfm.envelope.read", par1ItemStack.getTagCompound().getString("Author"), message));
+         }
          par3EntityPlayer.openGui(MrCrayfishFurnitureMod.instance, 6, par2World, 0, 0, 0);
       }
 
