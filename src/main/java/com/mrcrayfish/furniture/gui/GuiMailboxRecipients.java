@@ -194,7 +194,7 @@ public class GuiMailboxRecipients extends GuiScreen
 	}
 
 	@Override
-	protected void mouseClicked(int mouseX, int mouseY, int mouseButton) throws java.io.IOException
+	protected void mouseClicked(int mouseX, int mouseY, int mouseButton)
 	{
 		super.mouseClicked(mouseX, mouseY, mouseButton);
 		if (this.searchField != null)
@@ -209,7 +209,7 @@ public class GuiMailboxRecipients extends GuiScreen
 	}
 
 	@Override
-	protected void keyTyped(char typedChar, int keyCode) throws java.io.IOException
+	protected void keyTyped(char typedChar, int keyCode)
 	{
 		if (keyCode == Keyboard.KEY_ESCAPE)
 		{
