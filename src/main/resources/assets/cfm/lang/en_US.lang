@@ -216,3 +216,4 @@ message.cfm.mailbox.no_unlock_permission=You don't have permission to unlock thi
 message.cfm.present.sign_first=You need to sign it before you can place it.
 message.cfm.present.empty_place=This present is empty and cannot be placed.
 message.cfm.present.signed_cannot_unwrap=You cannot unwrap the present once signed.
+message.cfm.tap.output_blocked=Clear the space in front of the tap first.

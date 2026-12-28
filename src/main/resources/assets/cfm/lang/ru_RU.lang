@@ -272,3 +272,4 @@ message.cfm.mailbox.no_unlock_permission=У вас нет прав, чтобы �
 message.cfm.present.sign_first=Перед размещением необходимо подписать подарок.
 message.cfm.present.empty_place=Пустой подарок нельзя разместить.
 message.cfm.present.signed_cannot_unwrap=Нельзя распаковать подписанный подарок.
+message.cfm.tap.output_blocked=Сначала освободите место перед краном.

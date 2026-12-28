@@ -60,22 +60,32 @@ public class BlockTap extends Block {
       if(!world.isRemote) {
          if(this.hasWaterSource(world, i, j, k)) {
             int l = world.getBlockMetadata(i, j, k);
+            int targetX = i;
+            int targetY = j;
+            int targetZ = k;
             switch(l) {
             case 0:
-               world.setBlock(i, j, k - 1, Blocks.water);
+               targetZ = k - 1;
                break;
             case 1:
-               world.setBlock(i + 1, j, k, Blocks.water);
+               targetX = i + 1;
                break;
             case 2:
-               world.setBlock(i, j, k + 1, Blocks.water);
+               targetZ = k + 1;
                break;
             case 3:
-               world.setBlock(i - 1, j, k, Blocks.water);
+               targetX = i - 1;
+               break;
+            default:
+               return true;
             }
 
-            world.setBlockToAir(i, j - 2, k);
-            entityplayer.triggerAchievement(FurnitureAchievements.tapped);
+            if(world.isAirBlock(targetX, targetY, targetZ) && world.setBlock(targetX, targetY, targetZ, Blocks.water)) {
+               world.setBlockToAir(i, j - 2, k);
+               entityplayer.triggerAchievement(FurnitureAchievements.tapped);
+            } else {
+               entityplayer.addChatComponentMessage(new ChatComponentTranslation("message.cfm.tap.output_blocked"));
+            }
          } else {
             entityplayer.addChatComponentMessage(new ChatComponentTranslation("message.cfm.tap.no_water_source"));
          }
