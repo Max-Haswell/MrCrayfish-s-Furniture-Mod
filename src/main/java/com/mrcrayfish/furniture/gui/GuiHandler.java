@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.gui;
 
+import com.mrcrayfish.furniture.MrCrayfishFurnitureMod;
 import com.mrcrayfish.furniture.gui.GuiBedsideCabinet;
 import com.mrcrayfish.furniture.gui.GuiBin;
 import com.mrcrayfish.furniture.gui.GuiCabinet;
@@ -33,6 +34,8 @@ import com.mrcrayfish.furniture.gui.containers.ContainerPackage;
 import com.mrcrayfish.furniture.gui.containers.ContainerPresent;
 import com.mrcrayfish.furniture.gui.containers.ContainerPrinter;
 import com.mrcrayfish.furniture.gui.containers.ContainerWallCabinet;
+import com.mrcrayfish.furniture.gui.inventory.InventoryEnvelope;
+import com.mrcrayfish.furniture.gui.inventory.InventoryPackage;
 import com.mrcrayfish.furniture.gui.containers.ContainerWashingMachine;
 import com.mrcrayfish.furniture.items.ItemEnvelope;
 import com.mrcrayfish.furniture.items.ItemEnvelopeSigned;
@@ -61,16 +64,23 @@ import net.minecraft.world.World;
 
 public class GuiHandler implements IGuiHandler {
    public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
-      ItemStack held = player.getCurrentEquippedItem();
-      if (id == 5 && held != null && held.getItem() instanceof ItemEnvelope)
-         return new ContainerEnvelope(player.inventory, ItemEnvelope.getInv(player));
-      if (id == 6 && held != null && held.getItem() instanceof ItemEnvelopeSigned)
-         return new ContainerEnvelope(player.inventory, ItemEnvelopeSigned.getInv(player));
-      if (id == 7 && held != null && held.getItem() instanceof ItemPackage)
-         return new ContainerPackage(player.inventory, ItemPackage.getInv(player));
-      if (id == 8 && held != null && held.getItem() instanceof ItemPackageSigned)
-         return new ContainerPackage(player.inventory, ItemPackageSigned.getInv(player));
-      if (id == 9 && held != null && held.getItem() instanceof ItemPresent)
+      if (id == 5) {
+         ItemStack mail = findMailStack(player, MrCrayfishFurnitureMod.itemEnvelope);
+         return mail == null ? null : new ContainerEnvelope(player.inventory, new InventoryEnvelope(player, mail));
+      }
+      if (id == 6) {
+         ItemStack mail = findMailStack(player, MrCrayfishFurnitureMod.itemEnvelopeSigned);
+         return mail == null ? null : new ContainerEnvelope(player.inventory, new InventoryEnvelope(player, mail));
+      }
+      if (id == 7) {
+         ItemStack mail = findMailStack(player, MrCrayfishFurnitureMod.itemPackage);
+         return mail == null ? null : new ContainerPackage(player.inventory, new InventoryPackage(player, mail));
+      }
+      if (id == 8) {
+         ItemStack mail = findMailStack(player, MrCrayfishFurnitureMod.itemPackageSigned);
+         return mail == null ? null : new ContainerPackage(player.inventory, new InventoryPackage(player, mail));
+      }
+      if (id == 9)
          return new ContainerPresent(player.inventory, ItemPresent.getInv(player));
 
       TileEntity tile_entity = world.getTileEntity(x, y, z);
@@ -78,17 +88,24 @@ public class GuiHandler implements IGuiHandler {
    }
 
    public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
-      ItemStack held = player.getCurrentEquippedItem();
-      if (id == 5 && held != null && held.getItem() instanceof ItemEnvelope)
-         return new GuiEnvelope(player.inventory, ItemEnvelope.getInv(player), player, held);
-      if (id == 6 && held != null && held.getItem() instanceof ItemEnvelopeSigned)
-         return new GuiEnvelope(player.inventory, ItemEnvelopeSigned.getInv(player), player, held);
-      if (id == 7 && held != null && held.getItem() instanceof ItemPackage)
-         return new GuiPackage(player.inventory, ItemPackage.getInv(player), player, held);
-      if (id == 8 && held != null && held.getItem() instanceof ItemPackageSigned)
-         return new GuiPackage(player.inventory, ItemPackageSigned.getInv(player), player, held);
-      if (id == 9 && held != null && held.getItem() instanceof ItemPresent)
-         return new GuiPresent(player.inventory, ItemPresent.getInv(player), player, held);
+      if (id == 5) {
+         ItemStack mail = findMailStack(player, MrCrayfishFurnitureMod.itemEnvelope);
+         return mail == null ? null : new GuiEnvelope(player.inventory, new InventoryEnvelope(player, mail), player, mail);
+      }
+      if (id == 6) {
+         ItemStack mail = findMailStack(player, MrCrayfishFurnitureMod.itemEnvelopeSigned);
+         return mail == null ? null : new GuiEnvelope(player.inventory, new InventoryEnvelope(player, mail), player, mail);
+      }
+      if (id == 7) {
+         ItemStack mail = findMailStack(player, MrCrayfishFurnitureMod.itemPackage);
+         return mail == null ? null : new GuiPackage(player.inventory, new InventoryPackage(player, mail), player, mail);
+      }
+      if (id == 8) {
+         ItemStack mail = findMailStack(player, MrCrayfishFurnitureMod.itemPackageSigned);
+         return mail == null ? null : new GuiPackage(player.inventory, new InventoryPackage(player, mail), player, mail);
+      }
+      if (id == 9)
+         return new GuiPresent(player.inventory, ItemPresent.getInv(player), player, player.getCurrentEquippedItem());
       if (id == 10)
          return new GuiRecipeBook();
 
@@ -129,5 +146,18 @@ public class GuiHandler implements IGuiHandler {
 
          return id == 5?new GuiEnvelope(player.inventory, ItemEnvelope.getInv(player), player, mail):(id == 6?new GuiEnvelope(player.inventory, ItemEnvelopeSigned.getInv(player), player, mail):(id == 7?new GuiPackage(player.inventory, ItemPackage.getInv(player), player, mail):(id == 8?new GuiPackage(player.inventory, ItemPackageSigned.getInv(player), player, mail):(id == 9?new GuiPresent(player.inventory, ItemPresent.getInv(player), player, mail):(id == 10?new GuiRecipeBook():null)))));
       }
+   }
+
+   private static ItemStack findMailStack(EntityPlayer player, net.minecraft.item.Item item)
+   {
+      if (player == null || item == null)
+         return null;
+      ItemStack held = player.getCurrentEquippedItem();
+      if (held != null && held.getItem() == item)
+         return held;
+      for (ItemStack stack : player.inventory.mainInventory)
+         if (stack != null && stack.getItem() == item)
+            return stack;
+      return null;
    }
 }
