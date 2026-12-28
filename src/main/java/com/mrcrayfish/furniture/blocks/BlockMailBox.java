@@ -185,7 +185,7 @@ public class BlockMailBox extends BlockContainer {
          if(tileEntityMailBox.locked) {
             world.setBlock(x, y, z, this, meta, 2);
             if(!world.isRemote) {
-               player.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.RED + "You need to unlock the mail box to destory it. Crouch and " + EnumChatFormatting.RED + "right click with your bare hand to unlock."));
+               player.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.RED + net.minecraft.util.StatCollector.translateToLocal("message.cfm.mailbox.unlock_to_break")));
                return false;
             }
          } else {

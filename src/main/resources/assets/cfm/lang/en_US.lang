@@ -152,3 +152,5 @@ gui.cfm.mailbox.no_recipients=No other players have claimed a mailbox.
 message.cfm.mailbox.hold_mail=Hold a filled signed envelope or package to send it.
 message.cfm.mailbox.delivery_failed=The parcel could not be queued. The recipient or queue is unavailable.
 message.cfm.mailbox.delivery_sent=Parcel queued for delivery. It will arrive when the recipient opens a mailbox.
+message.cfm.tap.no_water_source=You need a water source under the block the tap is on to use it.
+message.cfm.mailbox.unlock_to_break=You need to unlock the mailbox to break it. Crouch and right-click with your bare hand to unlock it.
