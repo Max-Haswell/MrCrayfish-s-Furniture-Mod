@@ -128,7 +128,7 @@ public class BlockMailBox extends BlockContainer {
          EntityPlayer player = (EntityPlayer)par5EntityLivingBase;
          player.triggerAchievement(FurnitureAchievements.mailBox);
          if(!par1World.isRemote) {
-            player.addChatComponentMessage(new ChatComponentText("Now right click the mailbox to claim ownership"));
+            player.addChatComponentMessage(new ChatComponentTranslation("message.cfm.mailbox.claim_hint"));
          }
       }
 

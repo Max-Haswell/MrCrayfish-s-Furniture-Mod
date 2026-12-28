@@ -122,3 +122,4 @@ message.cfm.toilet.farts=Press F for Farts.
 message.cfm.welcome.download=Thank you for downloading MrCrayfish's Furniture Mod.
 message.cfm.welcome.wiki=Make sure you check out the wiki! http://mrcrayfishs-furniture-mod.wikia.com/
 message.cfm.mailbox.belongs=This mail box belongs to %s
+message.cfm.mailbox.claim_hint=Right-click the mailbox to claim ownership.
