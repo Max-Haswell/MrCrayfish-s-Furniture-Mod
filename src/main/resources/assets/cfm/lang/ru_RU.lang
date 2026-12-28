@@ -266,3 +266,4 @@ gui.cfm.bin.empty=Очистить
 message.cfm.envelope.no_block_target=Чтобы открыть конверт, наведите прицел не на блок.
 message.cfm.envelope.sign_before_deposit=Перед тем как положить конверт в почтовый ящик, подпишите его.
 message.cfm.envelope.read=Письмо от игрока %s: %s
+message.cfm.package.sign_before_deposit=Перед тем как положить посылку в почтовый ящик, подпишите её.

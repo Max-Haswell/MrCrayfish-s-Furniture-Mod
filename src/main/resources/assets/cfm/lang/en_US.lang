@@ -210,3 +210,4 @@ gui.cfm.bin.empty=Empty
 message.cfm.envelope.no_block_target=To open the envelope, make sure you are not targeting a block.
 message.cfm.envelope.sign_before_deposit=You must sign the envelope before depositing it.
 message.cfm.envelope.read=%s's letter: %s
+message.cfm.package.sign_before_deposit=Sign the package before trying to leave it in a mailbox.

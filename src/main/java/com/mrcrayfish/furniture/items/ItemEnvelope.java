@@ -24,15 +24,13 @@ public class ItemEnvelope extends Item implements IMail {
    public boolean onItemUse(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, World par3World, int par4, int par5, int par6, int par7, float par8, float par9, float par10) {
       TileEntity tile_entity = par3World.getTileEntity(par4, par5, par6);
       if(!par3World.isRemote) {
-         if(par3World.getBlock(par4, par5, par6) != null && tile_entity instanceof TileEntityMailBox) {
-            if(par2EntityPlayer.isSneaking()) {
+         if(tile_entity instanceof TileEntityMailBox) {
+            if(par2EntityPlayer.isSneaking())
                par2EntityPlayer.addChatMessage(new ChatComponentTranslation("message.cfm.envelope.sign_before_deposit"));
-            }
-
             return false;
          }
 
-         par2EntityPlayer.addChatMessage(new ChatComponentTranslation("message.cfm.envelope.no_block_target"));
+         par2EntityPlayer.openGui(MrCrayfishFurnitureMod.instance, 5, par3World, 0, 0, 0);
       }
 
       return true;
