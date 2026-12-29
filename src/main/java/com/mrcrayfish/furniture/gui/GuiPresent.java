@@ -41,7 +41,7 @@ public class GuiPresent extends GuiContainer {
          super.mc.thePlayer.closeScreen();
       }
 
-      super.fontRendererObj.drawString("Inventory", 8, super.ySize - 96 + 2, 4210752);
+      super.fontRendererObj.drawString(net.minecraft.util.StatCollector.translateToLocal("container.inventory"), 8, super.ySize - 96 + 2, 4210752);
    }
 
    protected void drawGuiContainerBackgroundLayer(float f, int i, int j) {
@@ -61,9 +61,9 @@ public class GuiPresent extends GuiContainer {
       super.initGui();
       Keyboard.enableRepeatEvents(false);
       super.buttonList.clear();
-      int posX = super.width / 2 + 40;
+      int posX = super.width / 2 + 8;
       int posY = super.height / 2 - 50;
-      this.button_wrap = new GuiButton(0, posX, posY, 40, 20, "Wrap");
+      this.button_wrap = new GuiButton(0, posX, posY, 64, 20, net.minecraft.util.StatCollector.translateToLocal("gui.cfm.present.wrap"));
       this.button_wrap.enabled = true;
       super.buttonList.add(this.button_wrap);
    }
@@ -82,7 +82,7 @@ public class GuiPresent extends GuiContainer {
                super.mc.displayGuiScreen((GuiScreen)null);
                PacketHandler.INSTANCE.sendToServer(new MessagePresentContents(this.present));
             } else {
-               this.player.addChatMessage(new ChatComponentText("You cannot sign an empty envelope."));
+               this.player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("message.cfm.present.empty"));
             }
          }
 

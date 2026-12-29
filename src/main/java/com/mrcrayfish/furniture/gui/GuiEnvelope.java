@@ -34,8 +34,9 @@ public class GuiEnvelope extends GuiContainer {
    }
 
    protected void drawGuiContainerForegroundLayer(int par1, int par2) {
-      super.fontRendererObj.drawString("Envelope", super.xSize / 2 - 22, 5, 9999999);
-      super.fontRendererObj.drawString("Inventory", 8, super.ySize - 96 + 2, 4210752);
+      String title = net.minecraft.util.StatCollector.translateToLocal("gui.cfm.envelope.title");
+      super.fontRendererObj.drawString(title, super.xSize / 2 - super.fontRendererObj.getStringWidth(title) / 2, 5, 9999999);
+      super.fontRendererObj.drawString(net.minecraft.util.StatCollector.translateToLocal("container.inventory"), 8, super.ySize - 96 + 2, 4210752);
    }
 
    protected void drawGuiContainerBackgroundLayer(float f, int i, int j) {
@@ -50,12 +51,12 @@ public class GuiEnvelope extends GuiContainer {
       super.initGui();
       Keyboard.enableRepeatEvents(false);
       super.buttonList.clear();
-      int posX = super.width / 2 + 40;
+      int posX = super.width / 2 + 8;
       int posY = super.height / 2 - 50;
       if(this.player.getCurrentEquippedItem() != null) {
          ItemStack mail = this.player.getCurrentEquippedItem();
          if(mail.getItem() == MrCrayfishFurnitureMod.itemEnvelope) {
-            this.buttonOk = new GuiButton(0, posX, posY, 40, 20, "Sign");
+            this.buttonOk = new GuiButton(0, posX, posY, 64, 20, net.minecraft.util.StatCollector.translateToLocal("gui.cfm.mail.sign"));
             this.buttonOk.enabled = true;
             super.buttonList.add(this.buttonOk);
          }
@@ -76,7 +77,7 @@ public class GuiEnvelope extends GuiContainer {
                PacketHandler.INSTANCE.sendToServer(new MessageEnvelope(this.mail));
                super.mc.displayGuiScreen((GuiScreen)null);
             } else {
-               this.player.addChatMessage(new ChatComponentText("You cannot sign an empty envelope."));
+               this.player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("message.cfm.mail.empty_envelope"));
             }
          }
 
