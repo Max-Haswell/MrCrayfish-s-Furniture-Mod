@@ -8,7 +8,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 
 public class TileEntityFridge extends TileEntity implements IInventory {
-   private ItemStack[] fridgeContents = new ItemStack[16];
+   private ItemStack[] fridgeContents = new ItemStack[15];
 
    public int getSizeInventory() {
       return 15;
