@@ -78,14 +78,15 @@ jobs:
                   while IFS= read -r description; do
                     [[ "$description" == '- '* ]] || continue
                     description="${description#- }"
+                    # Release notes must remain Russian even when a commit was authored in English.
+                    [[ "$description" =~ [А-Яа-яЁё] ]] || continue
                     description="${description//|/\\|}"
                     echo "| $((++CHANGE_NUMBER)) | ${description} | [${hash:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${hash}) |"
                     HAS_BULLETS=1
                   done <<< "$body"
                 fi
                 if (( HAS_BULLETS == 0 )); then
-                  subject="${subject//|/\\|}"
-                  echo "| $((++CHANGE_NUMBER)) | ${subject} | [${hash:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${hash}) |"
+                  echo "| $((++CHANGE_NUMBER)) | Исправления и улучшения мода | [${hash:0:7}](https://github.com/${GITHUB_REPOSITORY}/commit/${hash}) |"
                 fi
               done < <(git log --reverse --format='%H%x09%s' "${LATEST_TAG}..${GITHUB_SHA}")
             else
