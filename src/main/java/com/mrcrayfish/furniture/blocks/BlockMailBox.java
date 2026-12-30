@@ -185,7 +185,7 @@ public class BlockMailBox extends BlockContainer {
          if(tileEntityMailBox.locked) {
             world.setBlock(x, y, z, this, meta, 2);
             if(!world.isRemote) {
-               player.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.RED + net.minecraft.util.StatCollector.translateToLocal("message.cfm.mailbox.unlock_to_break")));
+               player.addChatComponentMessage(new ChatComponentTranslation("message.cfm.mailbox.unlock_to_break").setChatStyle(new net.minecraft.util.ChatStyle().setColor(EnumChatFormatting.RED)));
                return false;
             }
          } else {
@@ -227,13 +227,13 @@ public class BlockMailBox extends BlockContainer {
          } else if(tileEntityMailBox.canOpen(tileEntityMailBox, par5EntityPlayer)) {
             if(tileEntityMailBox.locked) {
                tileEntityMailBox.setLocked(false);
-               par5EntityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.GREEN + net.minecraft.util.StatCollector.translateToLocal("message.cfm.mailbox.unlocked")));
+               par5EntityPlayer.addChatComponentMessage(new ChatComponentTranslation("message.cfm.mailbox.unlocked").setChatStyle(new net.minecraft.util.ChatStyle().setColor(EnumChatFormatting.GREEN)));
             } else if(!tileEntityMailBox.locked) {
                tileEntityMailBox.setLocked(true);
-               par5EntityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.GREEN + net.minecraft.util.StatCollector.translateToLocal("message.cfm.mailbox.locked")));
+               par5EntityPlayer.addChatComponentMessage(new ChatComponentTranslation("message.cfm.mailbox.locked").setChatStyle(new net.minecraft.util.ChatStyle().setColor(EnumChatFormatting.GREEN)));
             }
          } else {
-            par5EntityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.RED + net.minecraft.util.StatCollector.translateToLocal("message.cfm.mailbox.no_unlock_permission")));
+            par5EntityPlayer.addChatComponentMessage(new ChatComponentTranslation("message.cfm.mailbox.no_unlock_permission").setChatStyle(new net.minecraft.util.ChatStyle().setColor(EnumChatFormatting.RED)));
          }
       }
 
